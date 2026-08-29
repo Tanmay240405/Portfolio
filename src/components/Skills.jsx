@@ -1,98 +1,228 @@
-import { useEffect, useRef } from 'react'
-import TagCloud from 'TagCloud'
+import { useEffect, useRef, useState } from 'react'
 import './Skills.css'
 
 const SKILLS_LIST = [
   'HTML', 'CSS', 'Javascript', 'React', 'Node js', 'Express js',
-  'MongoDB', 'Python', 'figma', 'Swift', 'Xcode', 'C', 'C++'
+  'MongoDB', 'Python', 'Figma', 'Swift', 'Xcode', 'C', 'C++'
 ]
 
+const V_WIDTH = 1000
+const V_HEIGHT = 562.5
+const BALL_RADIUS = 20
+const SPOT_RADIUS = 30 // collision radius
+
 export default function Skills() {
-  const containerRef = useRef(null)
-  const isInstantiated = useRef(false)
+  const fieldRef = useRef(null)
+  const reqRef = useRef(null)
+  const [ball, setBall] = useState({ x: V_WIDTH / 2, y: V_HEIGHT / 2, vx: 0, vy: 0, angle: 0, isGoal: false })
+  const [drag, setDrag] = useState({ isDragging: false, startX: 0, startY: 0, curX: 0, curY: 0 })
+  const [spots, setSpots] = useState([])
+  const [revealed, setRevealed] = useState(new Set())
 
+  // Generate spots on mount
   useEffect(() => {
-    if (isInstantiated.current) return
-    isInstantiated.current = true
-
-    if (containerRef.current) {
-      // Mix our skills with 120 bullet points evenly to spread them across the sphere
-      const mixedItems = []
-      const dotsCount = 120
-      let dotCounter = 0
-      const step = dotsCount / SKILLS_LIST.length
-
-      for (let i = 0; i < SKILLS_LIST.length; i++) {
-        mixedItems.push(SKILLS_LIST[i])
-        // Distribute dots evenly between skills
-        const numDotsToInsert = Math.round((i + 1) * step) - dotCounter
-        for (let j = 0; j < numDotsToInsert; j++) {
-          mixedItems.push('•')
-          dotCounter++
-        }
-      }
-
-      // Shuffle the mixedItems so they are randomly, but broadly, distributed on the sphere
-      // This prevents them from forming a single line or cluster due to fibonacci resonance
-      for (let i = mixedItems.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [mixedItems[i], mixedItems[j]] = [mixedItems[j], mixedItems[i]];
-      }
-
-      const isMobile = window.innerWidth < 600
-      const sphereRadius = isMobile ? 180 : 340
-
-      TagCloud(containerRef.current, mixedItems, {
-        radius: sphereRadius,
-        maxSpeed: 'fast',
-        initSpeed: 'fast',
-        direction: 135,
-        keep: true,
-      })
-
-      // Post-process to apply distinct classes to text vs dots
-      setTimeout(() => {
-        if (containerRef.current) {
-          const spans = containerRef.current.querySelectorAll('span')
-          spans.forEach(span => {
-            if (span.innerText === '•') {
-              span.classList.add('skill-dot')
-            } else {
-              span.classList.add('skill-text')
-            }
-          })
-        }
-      }, 50)
-    }
-    
-    return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = ''
-        isInstantiated.current = false
-      }
-    }
+    const generated = SKILLS_LIST.map(skill => ({
+      name: skill,
+      x: 100 + Math.random() * (V_WIDTH - 200),
+      y: 100 + Math.random() * (V_HEIGHT - 200)
+    }))
+    setSpots(generated)
   }, [])
+
+  // Physics loop
+  useEffect(() => {
+    let lastTime = performance.now()
+    const loop = (time) => {
+      const dt = (time - lastTime) / 16 // ~1 for 60fps
+      lastTime = time
+
+      setBall(prev => {
+        if (drag.isDragging) return prev
+        if (Math.abs(prev.vx) < 0.1 && Math.abs(prev.vy) < 0.1 && prev.isGoal === false) return prev
+
+        const friction = 0.98
+        let nextVx = prev.vx * Math.pow(friction, dt)
+        let nextVy = prev.vy * Math.pow(friction, dt)
+        
+        let nextX = prev.x + nextVx * dt
+        let nextY = prev.y + nextVy * dt
+        
+        const speed = Math.sqrt(nextVx * nextVx + nextVy * nextVy)
+        let nextAngle = prev.angle || 0
+        if (speed > 0.1) {
+            // Add a simple rotation based on horizontal speed or general movement
+            // Using nextVx makes it spin the "correct" way when moving left/right
+            nextAngle += nextVx * dt * 0.5
+        }
+
+        let isGoal = prev.isGoal;
+
+        // Bounce walls & Goal Detection
+        if (nextX < BALL_RADIUS) {
+          if (nextY >= V_HEIGHT * 0.4 && nextY <= V_HEIGHT * 0.6) {
+            isGoal = true;
+          } else {
+            nextX = BALL_RADIUS; nextVx = -nextVx * 0.8;
+          }
+        } else if (nextX > V_WIDTH - BALL_RADIUS) {
+          if (nextY >= V_HEIGHT * 0.4 && nextY <= V_HEIGHT * 0.6) {
+            isGoal = true;
+          } else {
+            nextX = V_WIDTH - BALL_RADIUS; nextVx = -nextVx * 0.8;
+          }
+        }
+
+        if (nextY < BALL_RADIUS) {
+          nextY = BALL_RADIUS; nextVy = -nextVy * 0.8;
+        } else if (nextY > V_HEIGHT - BALL_RADIUS) {
+          nextY = V_HEIGHT - BALL_RADIUS; nextVy = -nextVy * 0.8;
+        }
+
+        return { x: nextX, y: nextY, vx: nextVx, vy: nextVy, angle: nextAngle, isGoal }
+      })
+      reqRef.current = requestAnimationFrame(loop)
+    }
+    reqRef.current = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(reqRef.current)
+  }, [drag.isDragging])
+
+  // Collision logic & Goal trigger
+  useEffect(() => {
+    if (ball.isGoal) {
+      setRevealed(new Set(SKILLS_LIST))
+      return
+    }
+
+    if (drag.isDragging) return
+    spots.forEach(spot => {
+      if (revealed.has(spot.name)) return
+      const dx = ball.x - spot.x
+      const dy = ball.y - spot.y
+      const dist = Math.sqrt(dx*dx + dy*dy)
+      if (dist < BALL_RADIUS + SPOT_RADIUS) {
+        setRevealed(prev => {
+          const next = new Set(prev)
+          next.add(spot.name)
+          return next
+        })
+      }
+    })
+  }, [ball, drag.isDragging, spots, revealed])
+
+  // Mouse/Touch events
+  const getVirtualCoords = (clientX, clientY) => {
+    if (!fieldRef.current) return { x: 0, y: 0 }
+    const rect = fieldRef.current.getBoundingClientRect()
+    if (rect.width === 0) return { x: 0, y: 0 }
+    const x = ((clientX - rect.left) / rect.width) * V_WIDTH
+    const y = ((clientY - rect.top) / rect.height) * V_HEIGHT
+    return { x, y }
+  }
+
+  const handlePointerDown = (e) => {
+    e.preventDefault()
+    e.target.setPointerCapture(e.pointerId)
+    const { x, y } = getVirtualCoords(e.clientX, e.clientY)
+    setDrag({ isDragging: true, startX: x, startY: y, curX: x, curY: y })
+    setBall(prev => ({ ...prev, vx: 0, vy: 0 })) // stop ball
+  }
+
+  const handlePointerMove = (e) => {
+    if (!drag.isDragging) return
+    const { x, y } = getVirtualCoords(e.clientX, e.clientY)
+    setDrag(prev => ({ ...prev, curX: x, curY: y }))
+  }
+
+  const handlePointerUp = (e) => {
+    if (!drag.isDragging) return
+    e.target.releasePointerCapture(e.pointerId)
+    const dx = drag.startX - drag.curX
+    const dy = drag.startY - drag.curY
+    const power = 0.2 // slingshot power multiplier
+    setDrag({ isDragging: false, startX: 0, startY: 0, curX: 0, curY: 0 })
+    setBall(prev => ({ ...prev, vx: dx * power, vy: dy * power }))
+  }
+
+  // Calculate indicator
+  let indicatorStyle = { display: 'none' }
+  if (drag.isDragging) {
+    const dx = drag.curX - drag.startX
+    const dy = drag.curY - drag.startY
+    const dist = Math.sqrt(dx*dx + dy*dy)
+    const angle = Math.atan2(dy, dx) * (180 / Math.PI)
+    if (dist > 0) {
+      indicatorStyle = {
+        display: 'block',
+        left: `${(ball.x / V_WIDTH) * 100}%`,
+        top: `${(ball.y / V_HEIGHT) * 100}%`,
+        width: `${(dist / V_WIDTH) * 100}%`,
+        transform: `translate(0, -50%) rotate(${angle}deg)`
+      }
+    }
+  }
 
   return (
     <section className="skills section" id="skills">
       <div className="orb orb-amber skills__orb" />
       <div className="container skills__container">
         <div className="skills__header">
-          <p className="section-label" style={{ justifyContent: 'center' }}>What I Know</p>
+          <p className="section-label" style={{ justifyContent: 'center' }}>Interactive</p>
           <h2 className="section-title">
             My <span>Skills</span>
           </h2>
           <p className="section-subtitle" style={{ margin: '0 auto 40px', textAlign: 'center' }}>
-            A collection of technologies I work with.
+            Drag and shoot the football to reveal my technologies! Score a goal to reveal all.
           </p>
         </div>
 
-        {/* The Box */}
-        <div className="skills__box glass-card">
-          <div className="skills__box-inner">
-            {/* The interactive synchronized sphere */}
-            <div className="skills__tagcloud">
-              <div ref={containerRef}></div>
+        <div className="football-field-wrapper">
+          <div className="football-field" ref={fieldRef}>
+            {/* Field Graphics */}
+            <div className="field-center-line" />
+            <div className="field-center-circle" />
+            <div className="field-center-dot" />
+            <div className="penalty-box-left" />
+            <div className="penalty-box-right" />
+            <div className="goal-post-left" />
+            <div className="goal-post-right" />
+
+            {/* Spots */}
+            {spots.map(spot => {
+              const isRevealed = revealed.has(spot.name)
+              return (
+                <div 
+                  key={spot.name}
+                  className={`skill-spot ${isRevealed ? 'revealed' : ''}`}
+                  style={{
+                    left: `${(spot.x / V_WIDTH) * 100}%`,
+                    top: `${(spot.y / V_HEIGHT) * 100}%`
+                  }}
+                >
+                  {isRevealed && spot.name}
+                </div>
+              )
+            })}
+
+            {/* Drag Indicator */}
+            <div className="drag-indicator" style={indicatorStyle} />
+
+            {/* Ball */}
+            <div
+              className="football-ball"
+              style={{
+                left: `${(ball.x / V_WIDTH) * 100}%`,
+                top: `${(ball.y / V_HEIGHT) * 100}%`,
+                transform: `translate(-50%, -50%) rotate(${ball.angle}deg)`,
+                opacity: ball.isGoal ? 0 : 1,
+                transition: ball.isGoal ? 'opacity 0.3s ease' : 'none',
+                pointerEvents: ball.isGoal ? 'none' : 'auto'
+              }}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+            >
+              ⚽
             </div>
           </div>
         </div>

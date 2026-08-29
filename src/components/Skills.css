@@ -19,86 +19,174 @@
   text-align: center;
 }
 
-/* The Box */
-.skills__box {
+/* Field Container */
+.football-field-wrapper {
   width: 100%;
   max-width: 900px;
-  padding: 40px;
   border-radius: var(--radius-xl);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   box-shadow: var(--shadow-lg);
   background: rgba(17, 17, 17, 0.4);
   backdrop-filter: blur(10px);
-}
-
-.skills__box-inner {
-  position: relative;
-  width: 680px;
-  height: 680px;
+  padding: 20px;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
-.skills__tagcloud {
+.football-field {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  background: repeating-linear-gradient(
+    90deg,
+    #2e7d32,
+    #2e7d32 10%,
+    #388e3c 10%,
+    #388e3c 20%
+  );
+  border: 4px solid #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none; /* prevent scrolling when dragging on mobile */
+}
+
+/* Field Linings */
+.field-center-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
   height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: #fff;
+  transform: translateX(-50%);
 }
 
-.skills__tagcloud > div {
+.field-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20%;
+  aspect-ratio: 1;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.field-center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.penalty-box-left {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 15%;
+  height: 60%;
+  border: 4px solid #fff;
+  border-left: none;
+}
+
+.penalty-box-right {
+  position: absolute;
+  top: 20%;
+  right: 0;
+  width: 15%;
+  height: 60%;
+  border: 4px solid #fff;
+  border-right: none;
+}
+
+.goal-post-left {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 4%;
+  height: 20%;
+  border: 4px solid #fff;
+  border-left: none;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 1;
+}
+
+.goal-post-right {
+  position: absolute;
+  top: 40%;
+  right: 0;
+  width: 4%;
+  height: 20%;
+  border: 4px solid #fff;
+  border-right: none;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 1;
+}
+
+/* The Ball */
+.football-ball {
+  position: absolute;
+  width: 40px;
+  height: 40px;
   cursor: grab;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
 }
 
-.skills__tagcloud > div:active {
+.football-ball:active {
   cursor: grabbing;
 }
 
-/* Base style for all items in the TagCloud */
-.skills__tagcloud span {
+/* Drag indicator (slingshot line) */
+.drag-indicator {
   position: absolute;
-  font-family: var(--font-mono);
-  transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.2s;
-  will-change: transform, opacity;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8);
+  transform-origin: left center;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 2px;
 }
 
-/* The actual skill names */
-.skills__tagcloud span.skill-text {
-  font-weight: 800;
-  font-size: 1.3rem;
+/* Skill Spots */
+.skill-spot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.skill-spot.revealed {
+  width: auto;
+  height: auto;
+  background: var(--clr-bg-alt);
+  border: 2px solid var(--clr-primary);
+  padding: 6px 12px;
+  border-radius: 20px;
   color: var(--clr-text);
-  padding: 5px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 0 15px var(--clr-primary);
+  z-index: 15;
 }
 
-.skills__tagcloud span.skill-text:hover {
-  color: var(--clr-primary);
-  text-shadow: 0 0 12px rgba(249, 115, 22, 0.9);
-  transform: scale(1.1);
-  z-index: 10 !important;
-}
-
-/* The dots making up the sphere */
-.skills__tagcloud span.skill-dot {
-  font-size: 1.5rem;
-  color: rgba(249, 115, 22, 0.6);
-  text-shadow: 0 0 5px rgba(249, 115, 22, 0.4);
-  pointer-events: none; /* Make dots ignore mouse hover */
-}
-
-@media (max-width: 600px) {
-  .skills__box {
-    padding: 20px;
+@media (max-width: 768px) {
+  .football-field {
+    aspect-ratio: 4 / 3;
   }
-  .skills__box-inner {
-    width: 300px;
-    height: 300px;
-  }
-  .skills__tagcloud > div {
-    transform: scale(0.6);
+  .skill-spot.revealed {
+    font-size: 0.75rem;
+    padding: 4px 8px;
   }
 }
