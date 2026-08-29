@@ -19,7 +19,7 @@ const SKILLS_DATA = [
 
 const V_WIDTH = 1000
 const V_HEIGHT = 562.5
-const BALL_RADIUS = 20
+const BALL_RADIUS = 12
 const SPOT_RADIUS = 30 // collision radius
 
 export default function Skills() {
