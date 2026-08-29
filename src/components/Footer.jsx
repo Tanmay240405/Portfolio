@@ -10,14 +10,14 @@ export default function Footer() {
       <div className="footer__cta">
         <div className="container footer__cta-inner">
           <div className="orb orb-orange footer__orb" />
-          <p className="section-label">Let's Connect</p>
+          <p className="section-label">The Transfer Window</p>
           <h2 className="footer__cta-title">
-            Have a project in mind?<br />
-            <span>Let's build something great.</span>
+            Looking for a new signing?<br />
+            <span>The Transfer Window is Open.</span>
           </h2>
           <p className="footer__cta-sub">
-            I'm currently open to freelance work and full-time roles.<br />
-            Drop me a message and let's talk!
+            I'm currently open to freelance contracts and full-time transfers.<br />
+            Send over an offer and let's negotiate!
           </p>
           <a
             href="mailto:tanmaysaxena2404@gmail.com"
@@ -25,7 +25,7 @@ export default function Footer() {
             id="send-email-btn"
           >
             <Mail size={18} />
-            Say Hello
+            Sign Contract
           </a>
         </div>
       </div>
