@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Career from './components/Career'
 import Footer from './components/Footer'
 import GradientBlinds from './components/GradientBlinds'
 import './App.css'
@@ -35,6 +36,7 @@ function App() {
           <Hero />
           <About />
           <Skills />
+          <Career />
           <Projects />
         </main>
         <Footer />

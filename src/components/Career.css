@@ -1,0 +1,263 @@
+.career {
+  position: relative;
+  height: 350vh; 
+}
+
+.career-sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.career__orb {
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+}
+
+.career__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* The main box now uses flex to split left/right */
+.career-roll-box {
+  width: 100%;
+  max-width: 1100px;
+  height: 400px; 
+  margin: 0 auto;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(145deg, rgba(26,26,26,0.6), rgba(17,17,17,0.6));
+  backdrop-filter: blur(10px);
+}
+
+/* ----------------- LEFT PANEL (Scrolling Stages) ----------------- */
+.career-left-panel {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--clr-border);
+}
+
+.career-left-panel::before,
+.career-left-panel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100px;
+  z-index: 10;
+  pointer-events: none;
+}
+.career-left-panel::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, transparent 100%);
+}
+.career-left-panel::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(10,10,10,1) 0%, transparent 100%);
+}
+
+.timeline-static-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px; /* Moved line to left */
+  width: 2px;
+  background: var(--clr-border-2);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.timeline-static-line-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--grad-primary);
+  box-shadow: 0 0 15px var(--clr-primary);
+  border-radius: 2px;
+}
+
+.career-roll-wrapper {
+  width: 100%;
+  padding: 100px 0;
+  will-change: transform;
+}
+
+.career-roll-item {
+  position: relative;
+  height: 200px; 
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 80px; /* Pushes content right of the line */
+  padding-right: 20px;
+  z-index: 2;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 40px; /* Matches line position */
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--clr-bg);
+  border: 2px solid var(--clr-border-2);
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.timeline-dot-inner {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.timeline-content {
+  width: 100%;
+  padding: 24px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.roll-date {
+  display: inline-block;
+  font-family: var(--font-mono);
+  color: var(--clr-primary);
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding: 4px 14px;
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  border-radius: 50px;
+}
+
+.roll-text {
+  color: var(--clr-text-2);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.career-roll-item.active .timeline-dot {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+}
+
+.career-roll-item.active .timeline-dot-inner {
+  background: var(--clr-primary);
+  box-shadow: 0 0 10px var(--clr-primary);
+}
+
+.career-roll-item.active .timeline-content {
+  border-color: rgba(249, 115, 22, 0.2);
+  background: var(--grad-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.career-roll-item.active .roll-text {
+  color: var(--clr-text);
+}
+
+/* ----------------- RIGHT PANEL (Fixed Stats) ----------------- */
+.career-right-panel {
+  width: 420px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(0,0,0,0.2);
+}
+
+.stats-title {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: var(--clr-text-2);
+  font-weight: 800;
+}
+
+.stats-title span {
+  color: var(--clr-primary);
+}
+
+.career-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-gauge-label {
+  font-family: var(--font-mono, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+
+.stat-gauge-svg-wrap {
+  width: 100%;
+  max-width: 90px;
+}
+
+@media (max-width: 900px) {
+  .career-roll-box {
+    flex-direction: column;
+    height: auto;
+  }
+  .career-left-panel {
+    height: 350px;
+    border-right: none;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .career-right-panel {
+    width: 100%;
+    padding: 30px;
+  }
+  .career-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .career-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
