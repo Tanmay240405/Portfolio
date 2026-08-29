@@ -62,17 +62,17 @@ export default function Hero() {
           </div>
 
           <p className="hero__bio">
-            I build web and iOS applications, turning ideas into functional and user-friendly products. Currently exploring AI, Machine Learning, and modern development technologies.
+            I build web and iOS applications, turning ideas into functional and user-friendly products. Kicking off great digital experiences and always looking for the next big match.
           </p>
 
           <div className="hero__actions">
             <a href="#projects" className="btn-primary" id="view-work-btn">
-              View My Work
+              Watch Highlights
               <ArrowDown size={16} />
             </a>
             <a href="mailto:tanmaysaxena2404@gmail.com" className="btn-outline" id="contact-btn">
               <Mail size={16} />
-              Get In Touch
+              Blow the Whistle
             </a>
           </div>
 

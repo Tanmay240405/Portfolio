@@ -74,12 +74,12 @@ export default function Projects() {
     <section className="projects section" id="projects">
       <div className="orb orb-orange projects__orb" />
       <div className="container">
-        <p className="section-label">What I've Built</p>
+        <p className="section-label">Match Highlights</p>
         <h2 className="section-title">
-          My <span>Projects</span>
+          Trophy <span>Cabinet</span>
         </h2>
         <p className="section-subtitle">
-          A selection of projects across web development, machine learning, and creative tooling.
+          A selection of my best performances across web development, machine learning, and creative tooling.
         </p>
 
         {/* Grid */}
