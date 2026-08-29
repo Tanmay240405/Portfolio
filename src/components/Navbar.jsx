@@ -24,9 +24,7 @@ export default function Navbar() {
       <div className="container navbar__inner">
         {/* Logo */}
         <a href="#" className="navbar__logo">
-          <span className="logo-bracket">&lt;</span>
-          Tanmay
-          <span className="logo-bracket">/&gt;</span>
+          tanmaysaxena.me
         </a>
 
         {/* Desktop Nav */}
