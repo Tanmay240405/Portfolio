@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import './Skills.css'
 
-const SKILLS_LIST = [
-  'HTML', 'CSS', 'Javascript', 'React', 'Node js', 'Express js',
-  'MongoDB', 'Python', 'Figma', 'Swift', 'Xcode', 'C', 'C++'
+const SKILLS_DATA = [
+  { name: 'HTML', x: 200, y: 120 },
+  { name: 'CSS', x: 350, y: 180 },
+  { name: 'Javascript', x: 150, y: 300 },
+  { name: 'React', x: 300, y: 420 },
+  { name: 'Node js', x: 450, y: 100 },
+  { name: 'Express js', x: 700, y: 150 },
+  { name: 'MongoDB', x: 850, y: 250 },
+  { name: 'Python', x: 800, y: 100 },
+  { name: 'Figma', x: 600, y: 450 },
+  { name: 'Swift', x: 850, y: 420 },
+  { name: 'Xcode', x: 450, y: 480 },
+  { name: 'C', x: 750, y: 350 },
+  { name: 'C++', x: 150, y: 450 }
 ]
 
 const V_WIDTH = 1000
@@ -16,18 +27,7 @@ export default function Skills() {
   const reqRef = useRef(null)
   const [ball, setBall] = useState({ x: V_WIDTH / 2, y: V_HEIGHT / 2, vx: 0, vy: 0, angle: 0, isGoal: false })
   const [drag, setDrag] = useState({ isDragging: false, startX: 0, startY: 0, curX: 0, curY: 0 })
-  const [spots, setSpots] = useState([])
   const [revealed, setRevealed] = useState(new Set())
-
-  // Generate spots on mount
-  useEffect(() => {
-    const generated = SKILLS_LIST.map(skill => ({
-      name: skill,
-      x: 100 + Math.random() * (V_WIDTH - 200),
-      y: 100 + Math.random() * (V_HEIGHT - 200)
-    }))
-    setSpots(generated)
-  }, [])
 
   // Physics loop
   useEffect(() => {
@@ -43,16 +43,16 @@ export default function Skills() {
         const friction = 0.98
         let nextVx = prev.vx * Math.pow(friction, dt)
         let nextVy = prev.vy * Math.pow(friction, dt)
-        
+
         let nextX = prev.x + nextVx * dt
         let nextY = prev.y + nextVy * dt
-        
+
         const speed = Math.sqrt(nextVx * nextVx + nextVy * nextVy)
         let nextAngle = prev.angle || 0
         if (speed > 0.1) {
-            // Add a simple rotation based on horizontal speed or general movement
-            // Using nextVx makes it spin the "correct" way when moving left/right
-            nextAngle += nextVx * dt * 0.5
+          // Add a simple rotation based on horizontal speed or general movement
+          // Using nextVx makes it spin the "correct" way when moving left/right
+          nextAngle += nextVx * dt * 0.5
         }
 
         let isGoal = prev.isGoal;
@@ -89,16 +89,16 @@ export default function Skills() {
   // Collision logic & Goal trigger
   useEffect(() => {
     if (ball.isGoal) {
-      setRevealed(new Set(SKILLS_LIST))
+      setRevealed(new Set(SKILLS_DATA.map(s => s.name)))
       return
     }
 
     if (drag.isDragging) return
-    spots.forEach(spot => {
+    SKILLS_DATA.forEach(spot => {
       if (revealed.has(spot.name)) return
       const dx = ball.x - spot.x
       const dy = ball.y - spot.y
-      const dist = Math.sqrt(dx*dx + dy*dy)
+      const dist = Math.sqrt(dx * dx + dy * dy)
       if (dist < BALL_RADIUS + SPOT_RADIUS) {
         setRevealed(prev => {
           const next = new Set(prev)
@@ -107,7 +107,7 @@ export default function Skills() {
         })
       }
     })
-  }, [ball, drag.isDragging, spots, revealed])
+  }, [ball, drag.isDragging, revealed])
 
   // Mouse/Touch events
   const getVirtualCoords = (clientX, clientY) => {
@@ -148,7 +148,7 @@ export default function Skills() {
   if (drag.isDragging) {
     const dx = drag.curX - drag.startX
     const dy = drag.curY - drag.startY
-    const dist = Math.sqrt(dx*dx + dy*dy)
+    const dist = Math.sqrt(dx * dx + dy * dy)
     const angle = Math.atan2(dy, dx) * (180 / Math.PI)
     if (dist > 0) {
       indicatorStyle = {
@@ -166,13 +166,9 @@ export default function Skills() {
       <div className="orb orb-amber skills__orb" />
       <div className="container skills__container">
         <div className="skills__header">
-          <p className="section-label" style={{ justifyContent: 'center' }}>Interactive</p>
           <h2 className="section-title">
             My <span>Skills</span>
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto 40px', textAlign: 'center' }}>
-            Drag and shoot the football to reveal my technologies! Score a goal to reveal all.
-          </p>
         </div>
 
         <div className="football-field-wrapper">
@@ -181,16 +177,32 @@ export default function Skills() {
             <div className="field-center-line" />
             <div className="field-center-circle" />
             <div className="field-center-dot" />
+
+            {/* Left Side Elements */}
             <div className="penalty-box-left" />
-            <div className="penalty-box-right" />
+            <div className="goal-box-left" />
+            <div className="penalty-arc-left" />
+            <div className="penalty-dot-left" />
             <div className="goal-post-left" />
+
+            {/* Right Side Elements */}
+            <div className="penalty-box-right" />
+            <div className="goal-box-right" />
+            <div className="penalty-arc-right" />
+            <div className="penalty-dot-right" />
             <div className="goal-post-right" />
 
+            {/* Corner Arcs */}
+            <div className="corner-tl" />
+            <div className="corner-tr" />
+            <div className="corner-bl" />
+            <div className="corner-br" />
+
             {/* Spots */}
-            {spots.map(spot => {
+            {SKILLS_DATA.map(spot => {
               const isRevealed = revealed.has(spot.name)
               return (
-                <div 
+                <div
                   key={spot.name}
                   className={`skill-spot ${isRevealed ? 'revealed' : ''}`}
                   style={{
@@ -221,9 +233,7 @@ export default function Skills() {
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-            >
-              ⚽
-            </div>
+            />
           </div>
         </div>
       </div>

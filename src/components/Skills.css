@@ -22,12 +22,12 @@
 /* Field Container */
 .football-field-wrapper {
   width: 100%;
-  max-width: 900px;
+  max-width: 1100px;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   background: rgba(17, 17, 17, 0.4);
   backdrop-filter: blur(10px);
-  padding: 20px;
+  padding: 40px; /* Increased padding to fit the outer goal posts */
   display: flex;
   justify-content: center;
 }
@@ -44,8 +44,7 @@
     #388e3c 20%
   );
   border: 4px solid #fff;
-  border-radius: 8px;
-  overflow: hidden;
+  overflow: visible; /* So goal posts can stick out */
   user-select: none;
   touch-action: none; /* prevent scrolling when dragging on mobile */
 }
@@ -83,6 +82,7 @@
   transform: translate(-50%, -50%);
 }
 
+/* Left Side */
 .penalty-box-left {
   position: absolute;
   top: 20%;
@@ -91,8 +91,55 @@
   height: 60%;
   border: 4px solid #fff;
   border-left: none;
+  z-index: 2;
 }
 
+.goal-box-left {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  width: 6%;
+  height: 30%;
+  border: 4px solid #fff;
+  border-left: none;
+  z-index: 2;
+}
+
+.penalty-arc-left {
+  position: absolute;
+  top: 35%;
+  left: 15%;
+  width: 7%;
+  height: 30%;
+  border: 4px solid #fff;
+  border-left: none;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+  z-index: 1;
+}
+
+.penalty-dot-left {
+  position: absolute;
+  top: 50%;
+  left: 11%;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.goal-post-left {
+  position: absolute;
+  top: 42%;
+  left: -4%;
+  width: 4%;
+  height: 16%;
+  border: 4px solid #fff;
+  border-right: none;
+  z-index: 1;
+}
+
+/* Right Side */
 .penalty-box-right {
   position: absolute;
   top: 20%;
@@ -101,43 +148,71 @@
   height: 60%;
   border: 4px solid #fff;
   border-right: none;
+  z-index: 2;
 }
 
-.goal-post-left {
+.goal-box-right {
   position: absolute;
-  top: 40%;
-  left: 0;
-  width: 4%;
-  height: 20%;
+  top: 35%;
+  right: 0;
+  width: 6%;
+  height: 30%;
   border: 4px solid #fff;
-  border-left: none;
-  background: rgba(255, 255, 255, 0.2);
+  border-right: none;
+  z-index: 2;
+}
+
+.penalty-arc-right {
+  position: absolute;
+  top: 35%;
+  right: 15%;
+  width: 7%;
+  height: 30%;
+  border: 4px solid #fff;
+  border-right: none;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
   z-index: 1;
+}
+
+.penalty-dot-right {
+  position: absolute;
+  top: 50%;
+  right: 11%;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
 }
 
 .goal-post-right {
   position: absolute;
-  top: 40%;
-  right: 0;
+  top: 42%;
+  right: -4%;
   width: 4%;
-  height: 20%;
+  height: 16%;
   border: 4px solid #fff;
-  border-right: none;
-  background: rgba(255, 255, 255, 0.2);
+  border-left: none;
   z-index: 1;
 }
+
+/* Corner arcs */
+.corner-tl { position: absolute; top: 0; left: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 0 100% 0; border-top: none; border-left: none; }
+.corner-tr { position: absolute; top: 0; right: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 0 0 100%; border-top: none; border-right: none; }
+.corner-bl { position: absolute; bottom: 0; left: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 100% 0 0; border-bottom: none; border-left: none; }
+.corner-br { position: absolute; bottom: 0; right: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 100% 0 0 0; border-bottom: none; border-right: none; }
+
 
 /* The Ball */
 .football-ball {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset -3px -3px 6px rgba(0,0,0,0.2);
   cursor: grab;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
 }
 
 .football-ball:active {
