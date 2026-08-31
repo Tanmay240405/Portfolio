@@ -5,59 +5,41 @@ const generateBadgeImage = () => {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
       <defs>
-        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1e3a8a" />
-          <stop offset="100%" stop-color="#0f172a" />
-        </linearGradient>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#fde047" />
           <stop offset="30%" stop-color="#eab308" />
           <stop offset="70%" stop-color="#ca8a04" />
           <stop offset="100%" stop-color="#854d0e" />
         </linearGradient>
-        <clipPath id="shieldClip">
-          <path d="M 10 50 L 200 10 L 390 50 L 390 550 L 200 590 L 10 550 Z"/>
-        </clipPath>
       </defs>
 
       <rect width="400" height="600" fill="#000000"/>
-      
-      <g clip-path="url(#shieldClip)">
-        <rect width="400" height="600" fill="url(#bgGrad)"/>
-        <polygon points="200,10 390,50 390,200 200,300" fill="#2563eb" opacity="0.2"/>
-        <polygon points="10,50 200,10 200,250 10,400" fill="#1d4ed8" opacity="0.15"/>
-        <polygon points="390,200 390,550 200,590 200,450" fill="#1e40af" opacity="0.2"/>
-        <polygon points="10,250 200,450 10,550" fill="#1e3a8a" opacity="0.2"/>
-      </g>
-
-      <path d="M 10 50 L 200 10 L 390 50 L 390 550 L 200 590 L 10 550 Z" fill="none" stroke="url(#goldGrad)" stroke-width="8"/>
-      <path d="M 25 62 L 200 25 L 375 62 L 375 538 L 200 575 L 25 538 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
 
       <text x="200" y="190" font-family="sans-serif" font-size="120" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">99</text>
-      <text x="200" y="240" font-family="sans-serif" font-size="38" font-weight="800" fill="url(#goldGrad)" text-anchor="middle">FS</text>
+      <text x="200" y="240" font-family="sans-serif" font-size="38" font-weight="800" fill="url(#goldGrad)" text-anchor="middle">ST</text>
 
       <text x="200" y="370" font-family="sans-serif" font-size="52" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">TANMAY</text>
       
       <rect x="70" y="400" width="260" height="2" fill="url(#goldGrad)"/>
 
       <g fill="url(#goldGrad)" font-family="sans-serif">
-        <text x="140" y="460" font-size="36" font-weight="900" text-anchor="end">91</text>
-        <text x="155" y="460" font-size="28" font-weight="700" text-anchor="start">BLD</text>
+        <text x="120" y="460" font-size="36" font-weight="900" text-anchor="end">91</text>
+        <text x="135" y="460" font-size="28" font-weight="700" text-anchor="start">BLD</text>
 
-        <text x="140" y="510" font-size="36" font-weight="900" text-anchor="end">88</text>
-        <text x="155" y="510" font-size="28" font-weight="700" text-anchor="start">COD</text>
+        <text x="120" y="510" font-size="36" font-weight="900" text-anchor="end">88</text>
+        <text x="135" y="510" font-size="28" font-weight="700" text-anchor="start">COD</text>
 
-        <text x="140" y="560" font-size="36" font-weight="900" text-anchor="end">90</text>
-        <text x="155" y="560" font-size="28" font-weight="700" text-anchor="start">CRE</text>
+        <text x="120" y="560" font-size="36" font-weight="900" text-anchor="end">90</text>
+        <text x="135" y="560" font-size="28" font-weight="700" text-anchor="start">CRE</text>
 
-        <text x="270" y="460" font-size="36" font-weight="900" text-anchor="end">94</text>
-        <text x="285" y="460" font-size="28" font-weight="700" text-anchor="start">SHP</text>
+        <text x="290" y="460" font-size="36" font-weight="900" text-anchor="end">94</text>
+        <text x="305" y="460" font-size="28" font-weight="700" text-anchor="start">SHP</text>
 
-        <text x="270" y="510" font-size="36" font-weight="900" text-anchor="end">82</text>
-        <text x="285" y="510" font-size="28" font-weight="700" text-anchor="start">TEM</text>
+        <text x="290" y="510" font-size="36" font-weight="900" text-anchor="end">82</text>
+        <text x="305" y="510" font-size="28" font-weight="700" text-anchor="start">TEM</text>
 
-        <text x="270" y="560" font-size="36" font-weight="900" text-anchor="end">96</text>
-        <text x="285" y="560" font-size="28" font-weight="700" text-anchor="start">LRN</text>
+        <text x="290" y="560" font-size="36" font-weight="900" text-anchor="end">96</text>
+        <text x="305" y="560" font-size="28" font-weight="700" text-anchor="start">LRN</text>
       </g>
     </svg>
   `;
@@ -66,9 +48,11 @@ const generateBadgeImage = () => {
 
 const generateLanyardTexture = () => {
   const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-      <rect x="0" y="0" width="50" height="100" fill="#a50044"/>
-      <rect x="50" y="0" width="50" height="100" fill="#004d98"/>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="100">
+      <rect width="1000" height="100" fill="#111111"/>
+      <text x="166" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
+      <text x="500" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
+      <text x="833" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
     </svg>
   `;
   return `data:image/svg+xml;base64,${btoa(svg)}`;
