@@ -43,7 +43,7 @@ function StatGauge({ label, value }) {
   return (
     <div className="stat-gauge-container">
       <span className="stat-gauge-label">{label}</span>
-      <div className="stat-gauge-svg-wrap">
+      <div className="stat-gauge-svg-wrap" style={{ position: 'relative' }}>
         <svg viewBox="0 0 100 60" className="stat-gauge-svg">
           <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#334155" strokeWidth="8" strokeLinecap="butt" />
           <path 
@@ -99,6 +99,7 @@ const Career = () => {
   // Find the closest active index for updating the stats
   const activeIndex = Math.round(scrollProgress * (careerHighlights.length - 1));
   const activeStats = careerHighlights[activeIndex].stats;
+  const prevStats = activeIndex > 0 ? careerHighlights[activeIndex - 1].stats : activeStats;
 
   return (
     <section className="career" id="career" ref={sectionRef}>
@@ -155,7 +156,6 @@ const Career = () => {
 
             {/* RIGHT HALF: Fixed Stats panel that upgrades as you scroll */}
             <div className="career-right-panel">
-              <h3 className="stats-title">Current <span>Level</span></h3>
               <div className="career-stats-grid">
                 <StatGauge label="BUILD" value={activeStats.build} />
                 <StatGauge label="CODE" value={activeStats.code} />
