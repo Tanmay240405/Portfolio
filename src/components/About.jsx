@@ -5,37 +5,82 @@ const generateBadgeImage = () => {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
       <defs>
-        <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fbbf24" />
-          <stop offset="100%" stop-color="#d97706" />
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a8a" />
+          <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fde047" />
+          <stop offset="30%" stop-color="#eab308" />
+          <stop offset="70%" stop-color="#ca8a04" />
+          <stop offset="100%" stop-color="#854d0e" />
+        </linearGradient>
+        <clipPath id="shieldClip">
+          <path d="M 10 50 L 200 10 L 390 50 L 390 550 L 200 590 L 10 550 Z"/>
+        </clipPath>
       </defs>
-      <!-- Shield shape roughly -->
-      <path d="M50 20 L350 20 L380 150 L200 580 L20 150 Z" fill="url(#cardGrad)" stroke="#fcd34d" stroke-width="4"/>
+
+      <rect width="400" height="600" fill="#000000"/>
       
-      <text x="100" y="120" font-family="sans-serif" font-size="72" font-weight="900" fill="#111" text-anchor="middle">99</text>
-      <text x="100" y="160" font-family="sans-serif" font-size="24" font-weight="800" fill="#111" text-anchor="middle">FS</text>
+      <g clip-path="url(#shieldClip)">
+        <rect width="400" height="600" fill="url(#bgGrad)"/>
+        <polygon points="200,10 390,50 390,200 200,300" fill="#2563eb" opacity="0.2"/>
+        <polygon points="10,50 200,10 200,250 10,400" fill="#1d4ed8" opacity="0.15"/>
+        <polygon points="390,200 390,550 200,590 200,450" fill="#1e40af" opacity="0.2"/>
+        <polygon points="10,250 200,450 10,550" fill="#1e3a8a" opacity="0.2"/>
+      </g>
+
+      <path d="M 10 50 L 200 10 L 390 50 L 390 550 L 200 590 L 10 550 Z" fill="none" stroke="url(#goldGrad)" stroke-width="8"/>
+      <path d="M 25 62 L 200 25 L 375 62 L 375 538 L 200 575 L 25 538 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+
+      <text x="200" y="190" font-family="sans-serif" font-size="120" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">99</text>
+      <text x="200" y="240" font-family="sans-serif" font-size="38" font-weight="800" fill="url(#goldGrad)" text-anchor="middle">FS</text>
+
+      <text x="200" y="370" font-family="sans-serif" font-size="52" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">TANMAY</text>
       
-      <text x="200" y="300" font-family="sans-serif" font-size="46" font-weight="900" fill="#111" text-anchor="middle" text-transform="uppercase">Tanmay</text>
-      <rect x="80" y="320" width="240" height="2" fill="#111" opacity="0.3"/>
-      
-      <text x="140" y="380" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">91</text>
-      <text x="150" y="380" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">BUILD</text>
-      
-      <text x="300" y="380" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">94</text>
-      <text x="310" y="380" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">SHIP</text>
-      
-      <text x="140" y="440" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">88</text>
-      <text x="150" y="440" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">CODE</text>
-      
-      <text x="300" y="440" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">82</text>
-      <text x="310" y="440" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">TEAM</text>
-      
-      <text x="140" y="500" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">90</text>
-      <text x="150" y="500" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">CREATE</text>
-      
-      <text x="300" y="500" font-family="sans-serif" font-size="28" font-weight="800" fill="#111" text-anchor="end">96</text>
-      <text x="310" y="500" font-family="sans-serif" font-size="22" font-weight="600" fill="#333" text-anchor="start">LEARN</text>
+      <rect x="70" y="400" width="260" height="2" fill="url(#goldGrad)"/>
+
+      <g fill="url(#goldGrad)" font-family="sans-serif">
+        <text x="140" y="460" font-size="36" font-weight="900" text-anchor="end">91</text>
+        <text x="155" y="460" font-size="28" font-weight="700" text-anchor="start">BLD</text>
+
+        <text x="140" y="510" font-size="36" font-weight="900" text-anchor="end">88</text>
+        <text x="155" y="510" font-size="28" font-weight="700" text-anchor="start">COD</text>
+
+        <text x="140" y="560" font-size="36" font-weight="900" text-anchor="end">90</text>
+        <text x="155" y="560" font-size="28" font-weight="700" text-anchor="start">CRE</text>
+
+        <text x="270" y="460" font-size="36" font-weight="900" text-anchor="end">94</text>
+        <text x="285" y="460" font-size="28" font-weight="700" text-anchor="start">SHP</text>
+
+        <text x="270" y="510" font-size="36" font-weight="900" text-anchor="end">82</text>
+        <text x="285" y="510" font-size="28" font-weight="700" text-anchor="start">TEM</text>
+
+        <text x="270" y="560" font-size="36" font-weight="900" text-anchor="end">96</text>
+        <text x="285" y="560" font-size="28" font-weight="700" text-anchor="start">LRN</text>
+      </g>
+    </svg>
+  `;
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
+};
+
+const generateLanyardTexture = () => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+      <rect x="0" y="0" width="50" height="100" fill="#a50044"/>
+      <rect x="50" y="0" width="50" height="100" fill="#004d98"/>
+    </svg>
+  `;
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
+};
+
+const generateBackBadgeImage = () => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
+      <rect width="400" height="600" fill="#004d98"/>
+      <rect x="140" y="0" width="120" height="600" fill="#a50044"/>
+      <text x="200" y="280" font-family="sans-serif" font-size="44" font-weight="900" fill="#edbb00" text-anchor="middle">MES QUE</text>
+      <text x="200" y="340" font-family="sans-serif" font-size="44" font-weight="900" fill="#edbb00" text-anchor="middle">UN CLUB</text>
     </svg>
   `;
   return `data:image/svg+xml;base64,${btoa(svg)}`;
@@ -97,6 +142,8 @@ export default function About() {
                 position={[0, 0, 18]} /* Move camera slightly back so it appears smaller */
                 gravity={[0, -20, 0]}
                 frontImage={generateBadgeImage()}
+                backImage={generateBackBadgeImage()}
+                lanyardImage={generateLanyardTexture()}
                 imageFit="cover"
               />
             </div>
