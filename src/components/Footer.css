@@ -1,6 +1,6 @@
 .footer {
-  background: rgba(10, 10, 10, 0.6);
-  backdrop-filter: blur(10px);
+  background: transparent;
+  backdrop-filter: none;
   border-top: 1px solid var(--clr-border);
 }
 
@@ -9,7 +9,7 @@
   padding: 100px 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(17, 17, 17, 0.2) 0%, rgba(10, 10, 10, 0.6) 100%);
+  background: transparent;
 }
 
 .footer__orb {
