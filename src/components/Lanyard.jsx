@@ -112,7 +112,7 @@ function Band({
     ang = new THREE.Vector3(),
     rot = new THREE.Vector3(),
     dir = new THREE.Vector3();
-  const segmentProps = { type: 'dynamic', canSleep: false, colliders: false, angularDamping: 4, linearDamping: 4 };
+  const segmentProps = { type: 'dynamic', canSleep: false, colliders: false, angularDamping: 6, linearDamping: 6 };
   const { nodes, materials } = useGLTF(cardGLB);
   const texture = useTexture(lanyardImage || lanyard);
   const frontTex = useTexture(frontImage || BLANK_PIXEL);
@@ -256,11 +256,12 @@ function Band({
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band}>
+      <mesh ref={band} renderOrder={-1}>
         <meshLineGeometry />
         <meshLineMaterial
           color="white"
           depthTest={false}
+          depthWrite={false}
           resolution={[width, height]}
           useMap
           map={texture}

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import Lanyard from './Lanyard'
 import './About.css'
 
@@ -70,10 +71,14 @@ const generateBackBadgeImage = () => {
   return `data:image/svg+xml;base64,${btoa(svg)}`;
 };
 
+// Stable references so Lanyard never sees a new array/string on every render
+const LANYARD_POSITION = [0, 0, 18];
+const LANYARD_GRAVITY = [0, -20, 0];
+
 function StatGauge({ label, value }) {
   const pathLength = Math.PI * 40;
   const offset = pathLength - (value / 100) * pathLength;
-  
+
   let color = '#22c55e'; // green
   if (value < 90 && value >= 80) color = '#84cc16'; // lime
   if (value < 80 && value >= 70) color = '#eab308'; // yellow
@@ -87,12 +92,12 @@ function StatGauge({ label, value }) {
           {/* Background track */}
           <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#334155" strokeWidth="8" strokeLinecap="butt" />
           {/* Progress track */}
-          <path 
-            d="M 10 50 A 40 40 0 0 1 90 50" 
-            fill="none" 
-            stroke={color} 
-            strokeWidth="8" 
-            strokeLinecap="butt" 
+          <path
+            d="M 10 50 A 40 40 0 0 1 90 50"
+            fill="none"
+            stroke={color}
+            strokeWidth="8"
+            strokeLinecap="butt"
             strokeDasharray={pathLength}
             strokeDashoffset={offset}
             style={{ transition: 'stroke-dashoffset 1s ease-out' }}
@@ -107,6 +112,12 @@ function StatGauge({ label, value }) {
 }
 
 export default function About() {
+  // Generated once and cached for the life of this component instance,
+  // instead of regenerating a new SVG data-URL on every render.
+  const badgeImage = useMemo(() => generateBadgeImage(), []);
+  const backBadgeImage = useMemo(() => generateBackBadgeImage(), []);
+  const lanyardTexture = useMemo(() => generateLanyardTexture(), []);
+
   return (
     <section className="about section" id="about">
       <div className="orb orb-orange about__orb" />
@@ -123,11 +134,11 @@ export default function About() {
           <div className="about__left">
             <div className="about__lanyard-wrapper">
               <Lanyard
-                position={[0, 0, 18]} /* Move camera slightly back so it appears smaller */
-                gravity={[0, -20, 0]}
-                frontImage={generateBadgeImage()}
-                backImage={generateBackBadgeImage()}
-                lanyardImage={generateLanyardTexture()}
+                position={LANYARD_POSITION} /* Move camera slightly back so it appears smaller */
+                gravity={LANYARD_GRAVITY}
+                frontImage={badgeImage}
+                backImage={backBadgeImage}
+                lanyardImage={lanyardTexture}
                 imageFit="cover"
               />
             </div>
@@ -135,7 +146,7 @@ export default function About() {
 
           {/* Right Column - Stats */}
           <div className="about__right">
-            
+
             <div className="stat-gauges-grid">
               <StatGauge label="BUILD" value={91} />
               <StatGauge label="CODE" value={88} />
