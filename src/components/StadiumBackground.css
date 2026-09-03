@@ -1,0 +1,110 @@
+.stadium-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: #050505;
+}
+
+.stadium-bg canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Loading Screen ── */
+.stadium-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  gap: 20px;
+}
+
+.stadium-loading__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: stadium-spin 0.8s linear infinite;
+}
+
+.stadium-loading__text {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+@keyframes stadium-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Section overlay masks ──
+   Each section gets a ::before pseudo that darkens the 3D bg
+   to different levels for readability. These sit above the
+   fixed canvas but below section content. */
+
+/* Default dark overlay for all sections */
+.section {
+  position: relative;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+/* Hero – most visible stadium (only 20% dark overlay) */
+#hero::before {
+  background: rgba(5, 5, 5, 0.2);
+}
+
+/* About – moderately visible (40% dark) */
+#about::before {
+  background: rgba(5, 5, 5, 0.4);
+}
+
+/* Skills – darker (55% dark) */
+#skills::before {
+  background: rgba(5, 5, 5, 0.55);
+}
+
+/* Career – fairly visible again (35% dark) */
+#career::before {
+  background: rgba(5, 5, 5, 0.35);
+}
+
+/* Projects – moderate (50% dark) */
+#projects::before {
+  background: rgba(5, 5, 5, 0.5);
+}
+
+/* Footer – fully clear, stadium visible */
+footer::before,
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* ── Mobile: hide 3D stadium entirely ── */
+@media (max-width: 768px) {
+  .stadium-bg {
+    display: none;
+  }
+}
