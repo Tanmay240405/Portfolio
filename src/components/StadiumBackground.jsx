@@ -119,7 +119,7 @@ function LoadingScreen() {
   return (
     <div className="stadium-loading">
       <div className="stadium-loading__spinner" />
-      <p className="stadium-loading__text">Loading Stadium...</p>
+      <p className="stadium-loading__text">Looking Boring??<br /> Hold on a second...</p>
     </div>
   )
 }
