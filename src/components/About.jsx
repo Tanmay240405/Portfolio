@@ -4,6 +4,34 @@ import './About.css'
 
 const SKILLS_LIST = ['HTML', 'CSS', 'Javascript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Figma', 'Swift', 'Xcode', 'C', 'C++'];
 
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
+
+function DecryptText({ text, speed = 50 }) {
+  const [displayText, setDisplayText] = useState('');
+  
+  useEffect(() => {
+    let iteration = 0;
+    let interval = setInterval(() => {
+      setDisplayText(text.split('').map((char, index) => {
+        if (index < iteration) {
+          return char;
+        }
+        if (char === ' ') return ' ';
+        return CHARS[Math.floor(Math.random() * CHARS.length)];
+      }).join(''));
+      
+      if (iteration >= text.length) {
+        clearInterval(interval);
+      }
+      iteration += 1 / 3; // reveal 1 character every 3 ticks
+    }, speed);
+    
+    return () => clearInterval(interval);
+  }, [text, speed]);
+  
+  return <span className="decrypt-text">{displayText}</span>;
+}
+
 const PROJECTS_DATA = {
   'golfforgood': {
     name: 'GolfForGood',
@@ -225,6 +253,13 @@ export default function About() {
           {/* Right Column - Dynamic Card */}
           <div className="about__right dynamic-board">
             
+            {activeView === null && (
+              <div className="board-content fade-in initial-state-view" key="initial">
+                <h3 className="matrix-welcome"><DecryptText text="WELCOME TO MY SYSTEM" /></h3>
+                <p className="matrix-sub"><DecryptText text="AWAITING COMMAND INPUT..." speed={30} /></p>
+              </div>
+            )}
+
             {activeView === 'skills' && (
               <div className="board-content fade-in" key="skills">
                 <h3 className="board-title">Tech Stack</h3>
