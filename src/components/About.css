@@ -230,6 +230,32 @@
   text-shadow: 0 0 10px rgba(255,255,255,0.3);
 }
 
+/* --- Initial State (Matrix) --- */
+.initial-state-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+}
+
+.matrix-welcome {
+  font-family: monospace;
+  font-size: 2.5rem;
+  color: #fff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  margin-bottom: 1rem;
+}
+
+.matrix-sub {
+  font-family: monospace;
+  font-size: 1.2rem;
+  color: #888;
+  letter-spacing: 2px;
+}
+
 
 /* --- Minimalist Skills Matrix --- */
 .minimalist-skills-grid {
