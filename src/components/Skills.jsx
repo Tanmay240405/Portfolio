@@ -169,6 +169,9 @@ export default function Skills() {
           <h2 className="section-title">
             My <span>Skills</span>
           </h2>
+          <p className="section-subtitle" style={{ marginTop: '1rem' }}>
+            Drag and slingshot the ball around the pitch to reveal my tech stack.
+          </p>
         </div>
 
         <div className="football-field-wrapper">
