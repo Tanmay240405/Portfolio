@@ -1,172 +1,302 @@
-import { useMemo } from 'react'
-import Lanyard from './Lanyard'
+import { useState, useEffect, useRef } from 'react'
+import { ExternalLink, GitBranch } from 'lucide-react'
 import './About.css'
 
-const generateBadgeImage = () => {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
-      <defs>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fde047" />
-          <stop offset="30%" stop-color="#eab308" />
-          <stop offset="70%" stop-color="#ca8a04" />
-          <stop offset="100%" stop-color="#854d0e" />
-        </linearGradient>
-      </defs>
+const SKILLS_LIST = ['HTML', 'CSS', 'Javascript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Figma', 'Swift', 'Xcode', 'C', 'C++'];
 
-      <rect width="400" height="600" fill="#000000"/>
-
-      <text x="200" y="190" font-family="sans-serif" font-size="120" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">99</text>
-      <text x="200" y="240" font-family="sans-serif" font-size="38" font-weight="800" fill="url(#goldGrad)" text-anchor="middle">ST</text>
-
-      <text x="200" y="370" font-family="sans-serif" font-size="52" font-weight="900" fill="url(#goldGrad)" text-anchor="middle">TANMAY</text>
-      
-      <rect x="70" y="400" width="260" height="2" fill="url(#goldGrad)"/>
-
-      <g fill="url(#goldGrad)" font-family="sans-serif">
-        <text x="120" y="460" font-size="36" font-weight="900" text-anchor="end">91</text>
-        <text x="135" y="460" font-size="28" font-weight="700" text-anchor="start">BLD</text>
-
-        <text x="120" y="510" font-size="36" font-weight="900" text-anchor="end">88</text>
-        <text x="135" y="510" font-size="28" font-weight="700" text-anchor="start">COD</text>
-
-        <text x="120" y="560" font-size="36" font-weight="900" text-anchor="end">90</text>
-        <text x="135" y="560" font-size="28" font-weight="700" text-anchor="start">CRE</text>
-
-        <text x="290" y="460" font-size="36" font-weight="900" text-anchor="end">94</text>
-        <text x="305" y="460" font-size="28" font-weight="700" text-anchor="start">SHP</text>
-
-        <text x="290" y="510" font-size="36" font-weight="900" text-anchor="end">82</text>
-        <text x="305" y="510" font-size="28" font-weight="700" text-anchor="start">TEM</text>
-
-        <text x="290" y="560" font-size="36" font-weight="900" text-anchor="end">96</text>
-        <text x="305" y="560" font-size="28" font-weight="700" text-anchor="start">LRN</text>
-      </g>
-    </svg>
-  `;
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
+const PROJECTS_DATA = {
+  'golfforgood': {
+    name: 'GolfForGood',
+    desc: 'Full-stack, subscription-driven web application using React, Node.js, Express, Prisma, and Supabase that merges golf score tracking with automated charitable giving.',
+    image: '/G4G.png',
+    link: 'https://golf4-good-evwd.vercel.app/',
+    github: 'https://github.com/Tanmay240405/Golf4Good',
+    tags: ['React', 'Node.js', 'Prisma', 'Supabase']
+  },
+  'resumeforgeai': {
+    name: 'ResumeForgeAI',
+    desc: 'An intelligent resume builder that leverages AI to generate ATS-optimized content, offering real-time scoring, tailored bullet points, and dynamic PDF generation.',
+    image: '/ResumeForgeAI.png',
+    link: 'https://resume-forge-ai.tanmaysaxena.me',
+    github: 'https://github.com/Tanmay240405/ResumeForgeAI.git',
+    tags: ['React', 'Vite', 'NLP', 'PDF']
+  },
+  'f1dashboard': {
+    name: 'F1 Dashboard',
+    desc: 'High-engagement F1 web app featuring a Neo-Brutalist UI with GSAP scroll-triggered motion sequences and cloud-integrated asset delivery via AWS S3.',
+    image: '/F1.Experience.png',
+    link: 'https://f1.experience.tanmaysaxena.me/',
+    github: 'https://github.com/Tanmay240405/F1.experience.git',
+    tags: ['React', 'Charts', 'API', 'CSS']
+  },
+  'paintbynumbers': {
+    name: 'Paint By Numbers AI',
+    desc: 'Full-stack web platform that transforms user-uploaded images into paint-by-numbers templates via an ML pipeline combining image segmentation, color quantization, and contour extraction.',
+    image: '/PaintbyNumbers.png',
+    link: 'https://paint-by-numbers.tanmaysaxena.me',
+    github: 'https://github.com/Tanmay240405/Paint-By-Number-web.git',
+    tags: ['Python', 'OpenCV', 'K-Means']
+  },
+  'abcd': {
+    name: 'ABCD',
+    desc: 'Native iOS app guiding users through face portrait creation using Apple’s Vision framework for facial landmark detection, PencilKit for Pencil input, and CoreImage.',
+    image: 'coming-soon',
+    link: 'https://github.com/Tanmay240405/ABCD_AnyBodyCanDraw.git',
+    github: 'https://github.com/Tanmay240405/ABCD_AnyBodyCanDraw.git',
+    tags: ['iOS', 'Vision', 'PencilKit']
+  }
 };
-
-const generateLanyardTexture = () => {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="100">
-      <rect width="1000" height="100" fill="#111111"/>
-      <text x="166" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
-      <text x="500" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
-      <text x="833" y="70" font-family="monospace" font-size="60" font-weight="900" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
-    </svg>
-  `;
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
-};
-
-const generateBackBadgeImage = () => {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
-      <rect width="400" height="600" fill="#004d98"/>
-      <rect x="140" y="0" width="120" height="600" fill="#a50044"/>
-      <text x="200" y="280" font-family="sans-serif" font-size="44" font-weight="900" fill="#edbb00" text-anchor="middle">MES QUE</text>
-      <text x="200" y="340" font-family="sans-serif" font-size="44" font-weight="900" fill="#edbb00" text-anchor="middle">UN CLUB</text>
-    </svg>
-  `;
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
-};
-
-// Stable references so Lanyard never sees a new array/string on every render
-const LANYARD_POSITION = [0, 0, 18];
-const LANYARD_GRAVITY = [0, -20, 0];
-
-function StatGauge({ label, value }) {
-  const pathLength = Math.PI * 40;
-  const offset = pathLength - (value / 100) * pathLength;
-
-  let color = '#22c55e'; // green
-  if (value < 90 && value >= 80) color = '#84cc16'; // lime
-  if (value < 80 && value >= 70) color = '#eab308'; // yellow
-  if (value < 70) color = '#ef4444'; // red
-
-  return (
-    <div className="stat-gauge-container">
-      <span className="stat-gauge-label">{label}</span>
-      <div className="stat-gauge-svg-wrap">
-        <svg viewBox="0 0 100 60" className="stat-gauge-svg">
-          {/* Background track */}
-          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#334155" strokeWidth="8" strokeLinecap="butt" />
-          {/* Progress track */}
-          <path
-            d="M 10 50 A 40 40 0 0 1 90 50"
-            fill="none"
-            stroke={color}
-            strokeWidth="8"
-            strokeLinecap="butt"
-            strokeDasharray={pathLength}
-            strokeDashoffset={offset}
-            style={{ transition: 'stroke-dashoffset 1s ease-out' }}
-          />
-          <text x="50" y="45" textAnchor="middle" fill={color} fontSize="26" fontWeight="800" fontFamily="sans-serif">
-            {value}
-          </text>
-        </svg>
-      </div>
-    </div>
-  )
-}
 
 export default function About() {
-  // Generated once and cached for the life of this component instance,
-  // instead of regenerating a new SVG data-URL on every render.
-  const badgeImage = useMemo(() => generateBadgeImage(), []);
-  const backBadgeImage = useMemo(() => generateBackBadgeImage(), []);
-  const lanyardTexture = useMemo(() => generateLanyardTexture(), []);
+  const [history, setHistory] = useState([
+    { type: 'system', text: 'tanmayOS v2.0.4 loaded.' },
+    { type: 'system', text: 'Type "help" to see available commands.' }
+  ]);
+  const [input, setInput] = useState('');
+  const [path, setPath] = useState('~'); 
+  const [activeView, setActiveView] = useState(null); // start blank
+  const [activeProject, setActiveProject] = useState(null);
+  
+  const inputRef = useRef(null);
+  const terminalBodyRef = useRef(null);
+
+  const scrollToBottom = () => {
+    if (terminalBodyRef.current) {
+        terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
+    }
+  }
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [history]);
+
+  const executeCommand = (cmdStr) => {
+    const args = cmdStr.trim().split(' ').filter(Boolean);
+    if (args.length === 0) return;
+    
+    const command = args[0].toLowerCase();
+    let response = [];
+    let newPath = path;
+    let newView = activeView;
+    let newProj = activeProject;
+
+    if (cmdStr.toLowerCase() === 'explore skills') {
+        response = [
+            { type: 'output', text: 'Loading tech stack module...' },
+            { type: 'output', text: `[LANGUAGES/TOOLS]: ${SKILLS_LIST.join(', ')}` }
+        ];
+        newPath = '~';
+        newView = 'skills';
+        newProj = null;
+    } else if (cmdStr.toLowerCase() === 'explore projects') {
+        newPath = '~/projects';
+        newView = 'projects_dir';
+        newProj = null;
+        response = [
+            { type: 'output', text: 'Navigated to ~/projects' },
+            ...Object.keys(PROJECTS_DATA).map(key => ({ type: 'output', text: `drwxr-xr-x  ${key}` }))
+        ];
+    } else if (command === 'help') {
+        response = [
+            { type: 'output', text: 'Available commands:' },
+            { type: 'output', text: '  explore skills   - View tech stack & list languages' },
+            { type: 'output', text: '  explore projects - Navigate to projects directory' },
+            { type: 'output', text: '  ls               - List directory contents' },
+            { type: 'output', text: '  cd <dir>         - Change directory' },
+            { type: 'output', text: '  clear            - Clear terminal' }
+        ];
+    } else if (command === 'clear') {
+        setHistory([]);
+        setInput('');
+        return;
+    } else if (command === 'ls') {
+        if (path === '~') {
+            response = [{ type: 'output', text: 'drwxr-xr-x  projects' }];
+        } else if (path === '~/projects') {
+            response = Object.keys(PROJECTS_DATA).map(key => ({ type: 'output', text: `drwxr-xr-x  ${key}` }));
+        } else if (path.startsWith('~/projects/')) {
+            response = [
+                { type: 'output', text: '-rw-r--r--  readme.md' },
+                { type: 'output', text: '-rw-r--r--  source.code' }
+            ];
+        }
+    } else if (command === 'cd') {
+        const target = args[1]?.toLowerCase();
+        if (!target || target === '~') {
+            newPath = '~';
+            newView = null; // go back to blank if home? Or maybe just keep it blank unless skills is run.
+            newProj = null;
+        } else if (target === '..') {
+            if (path.startsWith('~/projects/')) {
+                newPath = '~/projects';
+                newView = 'projects_dir';
+                newProj = null;
+            } else if (path === '~/projects') {
+                newPath = '~';
+                newView = null;
+                newProj = null;
+            }
+        } else if (path === '~' && target === 'projects') {
+            newPath = '~/projects';
+            newView = 'projects_dir';
+            newProj = null;
+        } else if (path === '~/projects' && PROJECTS_DATA[target]) {
+            newPath = `~/projects/${target}`;
+            newView = 'project_detail';
+            newProj = PROJECTS_DATA[target];
+            response = [
+                { type: 'output', text: `Accessing ${newProj.name}...` },
+                { type: 'output', text: `> ${newProj.desc}` }
+            ];
+        } else {
+            response = [{ type: 'error', text: `cd: no such file or directory: ${target}` }];
+        }
+    } else {
+        response = [{ type: 'error', text: `Command not found: ${command}` }];
+    }
+
+    setHistory(prev => [...prev, { type: 'command', text: `guest@portfolio:${path}$ ${cmdStr}` }, ...response]);
+    setPath(newPath);
+    setActiveView(newView);
+    setActiveProject(newProj);
+    setInput('');
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // Prevent scroll jump
+      executeCommand(input);
+    }
+  };
+
+  const focusInput = () => {
+    inputRef.current?.focus();
+  };
 
   return (
     <section className="about section" id="about">
-      <div className="orb orb-orange about__orb" />
+      <div className="orb orb-cyan about__orb" />
       <div className="container about__container">
         <div className="about__header">
-          <p className="section-label" style={{ justifyContent: 'center' }}>Player Profile</p>
+          <p className="section-label" style={{ justifyContent: 'center' }}>System Diagnostics</p>
           <h2 className="section-title">
-            My <span>Profile</span>
+            Developer <span>Console</span>
           </h2>
         </div>
 
         <div className="about__layout">
-          {/* Left Column - Card */}
-          <div className="about__left">
-            <div className="about__lanyard-wrapper">
-              <Lanyard
-                position={LANYARD_POSITION} /* Move camera slightly back so it appears smaller */
-                gravity={LANYARD_GRAVITY}
-                frontImage={badgeImage}
-                backImage={backBadgeImage}
-                lanyardImage={lanyardTexture}
-                imageFit="cover"
-              />
+          {/* Left Column - Terminal */}
+          <div className="about__left terminal-wrapper" onClick={focusInput}>
+            <div className="terminal-header">
+              <span className="terminal-dot red"></span>
+              <span className="terminal-dot yellow"></span>
+              <span className="terminal-dot green"></span>
+              <span className="terminal-title">guest@tanmay-portfolio:~</span>
+            </div>
+            <div className="terminal-body" ref={terminalBodyRef}>
+              {history.map((line, idx) => (
+                <div key={idx} className={`term-line term-${line.type}`}>
+                  {line.text}
+                </div>
+              ))}
+              <div className="term-input-line">
+                <span className="term-prompt">guest@portfolio:{path}$</span>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className="term-input"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  spellCheck="false"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+            <div className="terminal-suggestions">
+                <span className="suggestion-chip" onClick={() => executeCommand('explore skills')}>&gt; explore skills</span>
+                <span className="suggestion-chip" onClick={() => executeCommand('explore projects')}>&gt; explore projects</span>
+                {path === '~/projects' && (
+                  <span className="suggestion-chip" onClick={() => executeCommand('cd golfforgood')}>&gt; cd golfforgood</span>
+                )}
             </div>
           </div>
 
-          {/* Right Column - Stats */}
-          <div className="about__right">
-
-            <div className="stat-gauges-grid">
-              <StatGauge label="BUILD" value={91} />
-              <StatGauge label="CODE" value={88} />
-              <StatGauge label="CREATE" value={90} />
-              <StatGauge label="SHIP" value={94} />
-              <StatGauge label="TEAM" value={82} />
-              <StatGauge label="LEARN" value={96} />
-            </div>
-
-            <div className="real-world-stats">
-              <div className="rw-stat">
-                <span className="rw-number">3+</span>
-                <span className="rw-text">Full Stack Websites Live</span>
+          {/* Right Column - Dynamic Card */}
+          <div className="about__right dynamic-board">
+            
+            {activeView === 'skills' && (
+              <div className="board-content fade-in" key="skills">
+                <h3 className="board-title">Tech Stack</h3>
+                <div className="minimalist-skills-grid">
+                  {SKILLS_LIST.map((skill) => (
+                    <div className="minimalist-skill-tag" key={skill}>
+                      {skill}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="rw-stat">
-                <span className="rw-number">1</span>
-                <span className="rw-text">App available on App Store</span>
-              </div>
-            </div>
+            )}
 
+            {activeView === 'projects_dir' && (
+              <div className="board-content fade-in dir-view" key="projects_dir">
+                <h3 className="board-title">~/projects</h3>
+                <p className="dir-instructions">Use <code>cd &lt;project_name&gt;</code> in the terminal to view details.</p>
+                <div className="dir-grid">
+                  {Object.keys(PROJECTS_DATA).map(key => (
+                     <div className="dir-folder" key={key} onClick={() => executeCommand(`cd ${key}`)}>
+                        <span className="folder-icon">📁</span>
+                        <span className="folder-name">{key}</span>
+                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeView === 'project_detail' && activeProject && (
+              <div className="board-content fade-in project-view" key={activeProject.name}>
+                <h3 className="board-title">{activeProject.name}</h3>
+                <p className="dir-instructions">Type <code>cd ..</code> in the terminal to go back.</p>
+                
+                <div className="active-project-card">
+                  <div className="active-project-image-wrapper">
+                    {activeProject.image === 'coming-soon' ? (
+                      <div className="coming-soon-placeholder">COMING SOON</div>
+                    ) : (
+                      <img src={activeProject.image} alt={activeProject.name} className="active-project-image" />
+                    )}
+                  </div>
+                  
+                  <div className="active-project-tags">
+                     {activeProject.tags.map(tag => (
+                        <span key={tag} className="active-project-tag">{tag}</span>
+                     ))}
+                  </div>
+
+                  <div className="active-project-actions">
+                     <a 
+                       href="#projects" 
+                       className="cyber-btn primary-btn"
+                       onClick={(e) => {
+                         e.preventDefault();
+                         document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                       }}
+                     >
+                        <ExternalLink size={18} />
+                        Go to Project
+                     </a>
+                     {activeProject.github && (
+                        <a href={activeProject.github} target="_blank" rel="noreferrer" className="cyber-btn secondary-btn">
+                           <GitBranch size={18} />
+                           Source Code
+                        </a>
+                     )}
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            <div className="board-scanline"></div>
           </div>
         </div>
       </div>
