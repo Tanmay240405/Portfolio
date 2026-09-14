@@ -7,9 +7,29 @@ const SKILLS_LIST = ['HTML', 'CSS', 'Javascript', 'React', 'Node.js', 'Express.j
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
 
 function DecryptText({ text, speed = 50 }) {
-  const [displayText, setDisplayText] = useState('');
+  const [displayText, setDisplayText] = useState(() => 
+    text.split('').map(char => char === ' ' ? ' ' : CHARS[Math.floor(Math.random() * CHARS.length)]).join('')
+  );
+  const [inView, setInView] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
   
   useEffect(() => {
+    if (!inView) return;
+
     let iteration = 0;
     let interval = setInterval(() => {
       setDisplayText(text.split('').map((char, index) => {
@@ -27,9 +47,9 @@ function DecryptText({ text, speed = 50 }) {
     }, speed);
     
     return () => clearInterval(interval);
-  }, [text, speed]);
+  }, [text, speed, inView]);
   
-  return <span className="decrypt-text">{displayText}</span>;
+  return <span ref={ref} className="decrypt-text">{displayText}</span>;
 }
 
 const PROJECTS_DATA = {
