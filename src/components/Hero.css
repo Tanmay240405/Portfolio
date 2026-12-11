@@ -55,38 +55,35 @@
   align-items: flex-end;
 }
 
-/* Straight-looking center portrait: big, dead-center, rising in front of wordmark */
+/* Straight-looking center portrait: dead-center, head & shoulders overlap wordmark */
 .hero__slot--center {
   left: 50%;
-  bottom: -27vh;
+  bottom: -24vh;
   z-index: 3;
 }
 
-/* Left-looking portrait: big, overlapping behind center, tilted toward left corner */
+/* Left-looking portrait: overlapping behind center, tilted toward left corner */
 .hero__slot--left {
-  left: calc(50% - 22vh);
-  bottom: -8vh;
+  left: calc(50% - 20vh);
+  bottom: -9vh;
   transform: rotate(-8deg);
   transform-origin: bottom center;
   z-index: 2;
 }
 
-/* Right-looking portrait: big, overlapping behind center, tilted toward right corner */
+/* Right-looking portrait: overlapping behind center, tilted toward right corner */
 .hero__slot--right {
-  left: calc(50% + 22vh);
-  bottom: -8vh;
+  left: calc(50% + 20vh);
+  bottom: -9vh;
   transform: rotate(8deg);
   transform-origin: bottom center;
   z-index: 2;
 }
 
-.hero__cutout-wrap {
-  will-change: transform, opacity;
-  flex-shrink: 0;
-}
-
+.hero__scroll-layer,
+.hero__cutout-wrap,
 .hero__cutout-parallax {
-  will-change: transform;
+  flex-shrink: 0;
 }
 
 .hero__cutout {
@@ -97,13 +94,13 @@
 }
 
 .hero__cutout--main {
-  height: clamp(680px, 108vh, 1180px);
-  filter: drop-shadow(0 26px 38px rgba(17, 17, 15, 0.24));
+  height: clamp(440px, 96vh, 1020px);
+  filter: drop-shadow(0 24px 34px rgba(17, 17, 15, 0.22));
 }
 
 .hero__cutout--side {
-  height: clamp(500px, 76vh, 840px);
-  filter: drop-shadow(0 22px 30px rgba(17, 17, 15, 0.2));
+  height: clamp(320px, 68vh, 720px);
+  filter: drop-shadow(0 20px 26px rgba(17, 17, 15, 0.18));
 }
 
 /* Bottom editorial bar */
@@ -140,25 +137,25 @@
   }
 
   .hero__slot--center {
-    bottom: -20vh;
+    bottom: -18vh;
   }
 
   .hero__cutout--main {
-    height: clamp(480px, 82vh, 700px);
+    height: clamp(360px, 76vh, 620px);
   }
 
   .hero__cutout--side {
-    height: clamp(350px, 58vh, 500px);
+    height: clamp(260px, 52vh, 430px);
   }
 
   .hero__slot--left {
-    left: calc(50% - 15vh);
+    left: calc(50% - 14vh);
     transform: rotate(-8deg);
     bottom: -7vh;
   }
 
   .hero__slot--right {
-    left: calc(50% + 15vh);
+    left: calc(50% + 14vh);
     transform: rotate(8deg);
     bottom: -7vh;
   }

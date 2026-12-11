@@ -28,7 +28,7 @@ export default function Hero() {
         .fromTo(
           '.hero__cutout-wrap',
           { y: 65, opacity: 0, scale: 0.94 },
-          { y: 0, opacity: 1, scale: 1, duration: 1.1, stagger: 0.12 },
+          { y: 0, opacity: 1, scale: 1, duration: 1.1, stagger: 0.12, clearProps: 'transform' },
           '-=0.72'
         )
         .fromTo(
@@ -38,7 +38,7 @@ export default function Hero() {
           '-=0.65'
         )
 
-      // Scroll-linked depth parallax
+      // Scroll-linked depth parallax on dedicated .hero__scroll-layer (never conflicts with entrance)
       gsap.to('.hero__wordmark', {
         yPercent: -18,
         ease: 'none',
@@ -50,7 +50,7 @@ export default function Hero() {
         },
       })
 
-      gsap.to('.hero__cutout-wrap--center', {
+      gsap.to('.hero__scroll-layer--center', {
         y: -55,
         ease: 'none',
         scrollTrigger: {
@@ -61,9 +61,9 @@ export default function Hero() {
         },
       })
 
-      gsap.to('.hero__cutout-wrap--left', {
+      gsap.to('.hero__scroll-layer--left', {
         y: -95,
-        rotation: -6,
+        rotation: -5,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
@@ -73,9 +73,9 @@ export default function Hero() {
         },
       })
 
-      gsap.to('.hero__cutout-wrap--right', {
+      gsap.to('.hero__scroll-layer--right', {
         y: -30,
-        rotation: 6,
+        rotation: 5,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
@@ -148,41 +148,53 @@ export default function Hero() {
       {/* 3 BG-removed transparent cutouts anchored at bottom & overlapping closely */}
       <div className="hero__stage">
         <div className="hero__slot hero__slot--left">
-          <div className="hero__cutout-wrap hero__cutout-wrap--left">
-            <div ref={leftRef} className="hero__cutout-parallax">
-              <img
-                src={cutout1}
-                alt="Tanmay Saxena portrait left"
-                className="hero__cutout hero__cutout--side"
-                draggable={false}
-              />
+          <div className="hero__scroll-layer hero__scroll-layer--left">
+            <div className="hero__cutout-wrap hero__cutout-wrap--left">
+              <div ref={leftRef} className="hero__cutout-parallax">
+                <img
+                  src={cutout1}
+                  alt="Tanmay Saxena portrait left"
+                  width={727}
+                  height={1400}
+                  className="hero__cutout hero__cutout--side"
+                  draggable={false}
+                />
+              </div>
             </div>
           </div>
         </div>
 
         <div className="hero__slot hero__slot--center">
-          <div className="hero__cutout-wrap hero__cutout-wrap--center">
-            <div ref={centerRef} className="hero__cutout-parallax">
-              <img
-                src={cutout2}
-                alt="Tanmay Saxena portrait center"
-                className="hero__cutout hero__cutout--main"
-                fetchPriority="high"
-                draggable={false}
-              />
+          <div className="hero__scroll-layer hero__scroll-layer--center">
+            <div className="hero__cutout-wrap hero__cutout-wrap--center">
+              <div ref={centerRef} className="hero__cutout-parallax">
+                <img
+                  src={cutout2}
+                  alt="Tanmay Saxena portrait center"
+                  width={390}
+                  height={1400}
+                  className="hero__cutout hero__cutout--main"
+                  fetchPriority="high"
+                  draggable={false}
+                />
+              </div>
             </div>
           </div>
         </div>
 
         <div className="hero__slot hero__slot--right">
-          <div className="hero__cutout-wrap hero__cutout-wrap--right">
-            <div ref={rightRef} className="hero__cutout-parallax">
-              <img
-                src={cutout3}
-                alt="Tanmay Saxena portrait right"
-                className="hero__cutout hero__cutout--side"
-                draggable={false}
-              />
+          <div className="hero__scroll-layer hero__scroll-layer--right">
+            <div className="hero__cutout-wrap hero__cutout-wrap--right">
+              <div ref={rightRef} className="hero__cutout-parallax">
+                <img
+                  src={cutout3}
+                  alt="Tanmay Saxena portrait right"
+                  width={746}
+                  height={1400}
+                  className="hero__cutout hero__cutout--side"
+                  draggable={false}
+                />
+              </div>
             </div>
           </div>
         </div>
