@@ -1,85 +1,80 @@
+import { useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
-import Career from './components/Career'
-import Footer from './components/Footer'
-import GradientBlinds from './components/GradientBlinds'
-import StadiumBackground from './components/StadiumBackground'
-import { useEffect, useState } from 'react'
-import Lenis from 'lenis'
-import './App.css'
+import Journey from './components/Journey'
+import Contact from './components/Contact'
 
-function App() {
-  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
+gsap.registerPlugin(ScrollTrigger)
 
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768)
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+export default function App() {
+  const lenisRef = useRef(null)
+  const [navDark, setNavDark] = useState(false)
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      smoothTouch: false,
-      touchMultiplier: 2,
+      smoothWheel: true,
     })
 
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
+    lenisRef.current = lenis
 
-    requestAnimationFrame(raf)
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update)
+
+    const raf = (time) => {
+      lenis.raf(time * 1000)
+    }
+    gsap.ticker.add(raf)
+    gsap.ticker.lagSmoothing(0)
+
+    // Adaptive navbar color based on section behind header
+    const darkSections = gsap.utils.toArray('[data-nav-theme="dark"]')
+    const triggers = darkSections.map((section) =>
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 64px',
+        end: 'bottom 64px',
+        onEnter: () => setNavDark(true),
+        onEnterBack: () => setNavDark(true),
+        onLeave: () => setNavDark(false),
+        onLeaveBack: () => setNavDark(false),
+      })
+    )
 
     return () => {
+      triggers.forEach((t) => t.kill())
+      gsap.ticker.remove(raf)
       lenis.destroy()
+      lenisRef.current = null
     }
   }, [])
+
+  const scrollToTarget = (target) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { duration: 1.25 })
+    } else if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: 'smooth' })
+    } else {
+      document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
-    <div className="app">
-      {/* Dynamic Background */}
-      {isMobile ? (
-        <div className="background-blinds" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0, pointerEvents: 'none' }}>
-          <GradientBlinds
-            gradientColors={['#0a0a0a', '#111111', '#1a1a1a', '#241005', '#f97316']}
-            angle={30}
-            noise={0.15}
-            blindCount={12}
-            blindMinWidth={50}
-            spotlightRadius={0.5}
-            spotlightSoftness={1}
-            spotlightOpacity={1}
-            mouseDampening={0.15}
-            distortAmount={0}
-            shineDirection="left"
-            mixBlendMode="normal"
-          />
-        </div>
-      ) : (
-        <StadiumBackground />
-      )}
-      
-      {/* Foreground Content */}
-      <div style={{ position: 'relative', zIndex: 1 }}>
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Career />
-          <Projects />
-        </main>
-        <Footer />
-      </div>
+    <div className="site-root">
+      <Navbar isDark={navDark} onNavigate={scrollToTarget} />
+      <main>
+        <Hero />
+        <Skills />
+        <Projects />
+        <Journey />
+      </main>
+      <Contact onScrollTop={() => scrollToTarget(0)} />
     </div>
   )
 }
-
-export default App
