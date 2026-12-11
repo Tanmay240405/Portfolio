@@ -1,58 +1,68 @@
-import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { PROFILE } from '../data/portfolioData'
 import './Navbar.css'
 
-const links = [
-  { label: 'About',    href: '#about' },
-  { label: 'Skills',   href: '#skills' },
+const NAV_LINKS = [
+  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Contact',  href: '#contact' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen]         = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+export default function Navbar({ isDark, onNavigate }) {
+  const handleClick = (e, href) => {
+    e.preventDefault()
+    if (onNavigate) {
+      onNavigate(href)
+    } else {
+      const el = document.querySelector(href)
+      el?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="container navbar__inner">
-        {/* Logo */}
-        <a href="#" className="navbar__logo">
-          tanmaysaxena.me
-        </a>
+    <header className={`site-header ${isDark ? 'is-dark' : ''}`}>
+      <div className="layout-grid site-header__inner">
+        <div className="site-header__brand">
+          <a
+            href="#hero"
+            className="nav-brand text-medium"
+            onClick={(e) => handleClick(e, '#hero')}
+          >
+            {PROFILE.brand}
+          </a>
+        </div>
 
-        {/* Desktop Nav */}
-        <nav className="navbar__links" aria-label="Main navigation">
-          {links.map(l => (
-            <a key={l.label} href={l.href} className="navbar__link" onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
+        <nav className="site-header__nav" aria-label="Primary">
+          <span className="hover-group site-header__links text-small">
+            {NAV_LINKS.map((item, idx) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="hover-item site-header__link"
+                onClick={(e) => handleClick(e, item.href)}
+              >
+                {item.label}
+                {idx < NAV_LINKS.length - 1 ? ',' : ''}
+              </a>
+            ))}
+          </span>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="navbar__toggle"
-          onClick={() => setOpen(o => !o)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      <div className={`navbar__drawer ${open ? 'navbar__drawer--open' : ''}`}>
-        {links.map(l => (
-          <a key={l.label} href={l.href} className="drawer__link" onClick={() => setOpen(false)}>
-            {l.label}
+        <div className="site-header__cta">
+          <a
+            href="#contact"
+            className="main-btn"
+            onClick={(e) => handleClick(e, '#contact')}
+          >
+            <span className="main-btn__icon" aria-hidden="true" />
+            <span className="main-btn__clip">
+              <span className="main-btn__from">Talk to me</span>
+              <span className="main-btn__to" aria-hidden="true">
+                Talk to me
+              </span>
+            </span>
           </a>
-        ))}
+        </div>
       </div>
     </header>
   )

@@ -1,128 +1,207 @@
-import { useEffect, useState } from 'react'
-import { ArrowDown, GitBranch, Link2, Mail, Download } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import cutout1 from '../assets/images/cutout-1.png'
+import cutout2 from '../assets/images/cutout-2.png'
+import cutout3 from '../assets/images/cutout-3.png'
+import { PROFILE } from '../data/portfolioData'
 import './Hero.css'
 
-const ROLES = [
-  'Full Stack Developer',
-  'iOS Developer',
-  'AI & ML Enthusiast',
-  'Problem Solver',
-]
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
-  const [roleIdx, setRoleIdx] = useState(0)
-  const [displayed, setDisplayed] = useState('')
-  const [deleting, setDeleting] = useState(false)
-  const [charIdx, setCharIdx] = useState(0)
+  const heroRef = useRef(null)
+  const centerRef = useRef(null)
+  const leftRef = useRef(null)
+  const rightRef = useRef(null)
 
-  // Typewriter effect
   useEffect(() => {
-    const current = ROLES[roleIdx]
-    let timeout
+    const ctx = gsap.context(() => {
+      // Staggered entrance timeline (fromTo avoids StrictMode/HMR opacity traps)
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
 
-    if (!deleting && charIdx < current.length) {
-      timeout = setTimeout(() => {
-        setDisplayed(current.slice(0, charIdx + 1))
-        setCharIdx(c => c + 1)
-      }, 80)
-    } else if (!deleting && charIdx === current.length) {
-      timeout = setTimeout(() => setDeleting(true), 2000)
-    } else if (deleting && charIdx > 0) {
-      timeout = setTimeout(() => {
-        setDisplayed(current.slice(0, charIdx - 1))
-        setCharIdx(c => c - 1)
-      }, 45)
-    } else if (deleting && charIdx === 0) {
-      setDeleting(false)
-      setRoleIdx(r => (r + 1) % ROLES.length)
+      tl.fromTo(
+        '.hero__wordmark-inner',
+        { yPercent: 112 },
+        { yPercent: 0, duration: 1.15, delay: 0.1 }
+      )
+        .fromTo(
+          '.hero__cutout-wrap',
+          { y: 65, opacity: 0, scale: 0.94 },
+          { y: 0, opacity: 1, scale: 1, duration: 1.1, stagger: 0.12 },
+          '-=0.72'
+        )
+        .fromTo(
+          '.hero__footer-item',
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 },
+          '-=0.65'
+        )
+
+      // Scroll-linked depth parallax
+      gsap.to('.hero__wordmark', {
+        yPercent: -18,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to('.hero__cutout-wrap--center', {
+        y: -55,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to('.hero__cutout-wrap--left', {
+        y: -95,
+        rotation: -6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+
+      gsap.to('.hero__cutout-wrap--right', {
+        y: -30,
+        rotation: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    }, heroRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  // Smooth GSAP mouse parallax for the 3 transparent cutouts
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el || window.matchMedia('(pointer: coarse)').matches) return
+
+    const cX = gsap.quickTo(centerRef.current, 'x', { duration: 0.7, ease: 'power3.out' })
+    const cY = gsap.quickTo(centerRef.current, 'y', { duration: 0.7, ease: 'power3.out' })
+    const lX = gsap.quickTo(leftRef.current, 'x', { duration: 0.85, ease: 'power3.out' })
+    const lY = gsap.quickTo(leftRef.current, 'y', { duration: 0.85, ease: 'power3.out' })
+    const rX = gsap.quickTo(rightRef.current, 'x', { duration: 0.85, ease: 'power3.out' })
+    const rY = gsap.quickTo(rightRef.current, 'y', { duration: 0.85, ease: 'power3.out' })
+
+    const onMove = (e) => {
+      const rect = el.getBoundingClientRect()
+      const nx = (e.clientX - rect.left) / rect.width - 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5
+
+      cX(nx * 22)
+      cY(ny * 14)
+      lX(nx * -34)
+      lY(ny * -22)
+      rX(nx * -26)
+      rY(ny * 20)
     }
 
-    return () => clearTimeout(timeout)
-  }, [charIdx, deleting, roleIdx])
+    const onLeave = () => {
+      cX(0)
+      cY(0)
+      lX(0)
+      lY(0)
+      rX(0)
+      rY(0)
+    }
+
+    el.addEventListener('mousemove', onMove)
+    el.addEventListener('mouseleave', onLeave)
+    return () => {
+      el.removeEventListener('mousemove', onMove)
+      el.removeEventListener('mouseleave', onLeave)
+    }
+  }, [])
 
   return (
-    <section className="hero section" id="hero">
-      {/* Background orbs */}
-      <div className="orb orb-orange hero__orb-1" />
-      <div className="orb orb-amber  hero__orb-2" />
+    <section
+      id="hero"
+      ref={heroRef}
+      data-nav-theme="light"
+      className="hero"
+    >
+      {/* Massive editorial wordmark */}
+      <h1 className="hero__wordmark text-display" aria-label={PROFILE.fullName}>
+        <span className="hero__wordmark-clip">
+          <span className="hero__wordmark-inner">{PROFILE.brand}</span>
+        </span>
+      </h1>
 
-      {/* Grid lines */}
-      <div className="hero__grid" aria-hidden="true" />
-
-      <div className="container hero__inner">
-        {/* Text side */}
-        <div className="hero__content">
-          <h1 className="hero__name">
-            Hi, I'm <span className="hero__name-highlight">Tanmay</span>
-          </h1>
-
-          <div className="hero__role">
-            <span className="hero__role-text">{displayed}</span>
-            <span className="hero__cursor">|</span>
-          </div>
-
-          <p className="hero__bio">
-            I build robust web and mobile applications, turning complex ideas into scalable, functional, and user-friendly products. A passionate software engineer, continuous learner, and a huge football enthusiast.
-          </p>
-
-          <div className="hero__actions">
-            <a href="#projects" className="btn-primary" id="view-work-btn">
-              View Projects
-              <ArrowDown size={16} />
-            </a>
-            <a href="mailto:tanmaysaxena2404@gmail.com" className="btn-outline" id="contact-btn">
-              <Mail size={16} />
-              Send me an Email
-            </a>
-          </div>
-
-          <div className="hero__socials">
-            <a
-              href="https://github.com/Tanmay240405"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="GitHub"
-              id="github-link"
-            >
-              <GitBranch size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/tanmay-saxena-1389802b1/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="LinkedIn"
-              id="linkedin-link"
-            >
-              <Link2 size={20} />
-            </a>
-            <a
-              href="mailto:tanmaysaxena2404@gmail.com"
-              className="social-link"
-              aria-label="Email"
-              id="email-link"
-            >
-              <Mail size={20} />
-            </a>
-            <div className="social-divider" />
-            <a href="/Tanmay%20Resume.pdf" download="Tanmay_Resume.pdf" className="hero__resume" id="resume-download">
-              <Download size={14} />
-              Resume
-            </a>
+      {/* 3 BG-removed transparent cutouts anchored at bottom & overlapping closely */}
+      <div className="hero__stage">
+        <div className="hero__slot hero__slot--left">
+          <div className="hero__cutout-wrap hero__cutout-wrap--left">
+            <div ref={leftRef} className="hero__cutout-parallax">
+              <img
+                src={cutout1}
+                alt="Tanmay Saxena portrait left"
+                className="hero__cutout hero__cutout--side"
+                draggable={false}
+              />
+            </div>
           </div>
         </div>
 
-        {/* Image side */}
-        <div className="hero__visual">
-          <div className="hero__img-wrap animate-float">
-            <div className="hero__img-ring" />
-            <img src="/hero.jpg" alt="Tanmay" className="hero__img" />
+        <div className="hero__slot hero__slot--center">
+          <div className="hero__cutout-wrap hero__cutout-wrap--center">
+            <div ref={centerRef} className="hero__cutout-parallax">
+              <img
+                src={cutout2}
+                alt="Tanmay Saxena portrait center"
+                className="hero__cutout hero__cutout--main"
+                fetchPriority="high"
+                draggable={false}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="hero__slot hero__slot--right">
+          <div className="hero__cutout-wrap hero__cutout-wrap--right">
+            <div ref={rightRef} className="hero__cutout-parallax">
+              <img
+                src={cutout3}
+                alt="Tanmay Saxena portrait right"
+                className="hero__cutout hero__cutout--side"
+                draggable={false}
+              />
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Bottom editorial bar */}
+      <div className="layout-grid hero__footer">
+        <p className="hero__bio text-xs-bold hero__footer-item">
+          {PROFILE.tagline}
+        </p>
 
+        <div className="hero__meta text-xs-bold hero__footer-item">
+          <span>Based in {PROFILE.location}</span>
+          <span className="hero__meta-sep" aria-hidden="true">
+            |
+          </span>
+          <span>Scroll to explore ↓</span>
+        </div>
+      </div>
     </section>
   )
 }
