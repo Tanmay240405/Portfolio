@@ -1,268 +1,128 @@
 .skills {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  padding-top: clamp(5rem, 9vw, 10rem);
+  padding-bottom: clamp(5rem, 9vw, 10rem);
   position: relative;
-  overflow: hidden;
-  padding: 80px 0;
 }
 
-.skills__orb {
-  width: 450px; height: 450px;
-  bottom: -100px; right: -100px;
+.skills__intro {
+  grid-column: 1 / span 7;
 }
 
-.skills__container {
+.skills__statement {
+  font-weight: 300;
+  color: var(--color-primary);
+}
+
+.skills__divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background-color: var(--color-border-dark);
+  margin-top: clamp(3rem, 5.5vw, 6rem);
+  margin-bottom: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.skills__aside {
+  grid-column: 1 / span 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
 }
 
-.skills__header {
-  text-align: center;
-  margin-bottom: 20px;
+.skills__resume {
+  color: var(--color-muted-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+  padding-bottom: 0.25rem;
+  transition: color 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
 }
 
-/* Field Container */
-.football-field-wrapper {
-  width: 100%;
-  max-width: 1100px;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  background: rgba(17, 17, 17, 0.4);
-  backdrop-filter: blur(10px);
-  padding: 40px; /* Increased padding to fit the outer goal posts */
+.skills__resume:hover {
+  color: var(--color-yellow);
+  border-color: var(--color-yellow);
+}
+
+.skills__list {
+  grid-column: 4 / -1;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
 }
 
-.football-field {
+.skills__row {
+  padding-bottom: clamp(2rem, 3.2vw, 3.5rem);
+  margin-bottom: clamp(2rem, 3.2vw, 3.5rem);
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: repeating-linear-gradient(
-    90deg,
-    #2e7d32,
-    #2e7d32 10%,
-    #388e3c 10%,
-    #388e3c 20%
-  );
-  border: 4px solid #fff;
-  overflow: visible; /* So goal posts can stick out */
-  user-select: none;
-  touch-action: none; /* prevent scrolling when dragging on mobile */
 }
 
-/* Field Linings */
-.field-center-line {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 4px;
-  height: 100%;
-  background: #fff;
-  transform: translateX(-50%);
+.skills__row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
-.field-center-circle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 20%;
-  aspect-ratio: 1;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+.skills__row:last-child .skills__row-rule {
+  display: none;
 }
 
-.field-center-dot {
+.skills__row-rule {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: #fff;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* Left Side */
-.penalty-box-left {
-  position: absolute;
-  top: 20%;
   left: 0;
-  width: 15%;
-  height: 60%;
-  border: 4px solid #fff;
-  border-left: none;
-  z-index: 2;
-}
-
-.goal-box-left {
-  position: absolute;
-  top: 35%;
-  left: 0;
-  width: 6%;
-  height: 30%;
-  border: 4px solid #fff;
-  border-left: none;
-  z-index: 2;
-}
-
-.penalty-arc-left {
-  position: absolute;
-  top: 35%;
-  left: 15%;
-  width: 7%;
-  height: 30%;
-  border: 4px solid #fff;
-  border-left: none;
-  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
-  z-index: 1;
-}
-
-.penalty-dot-left {
-  position: absolute;
-  top: 50%;
-  left: 11%;
-  width: 6px;
-  height: 6px;
-  background: #fff;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.goal-post-left {
-  position: absolute;
-  top: 42%;
-  left: -4%;
-  width: 4%;
-  height: 16%;
-  border: 4px solid #fff;
-  border-right: none;
-  z-index: 1;
-}
-
-/* Right Side */
-.penalty-box-right {
-  position: absolute;
-  top: 20%;
   right: 0;
-  width: 15%;
-  height: 60%;
-  border: 4px solid #fff;
-  border-right: none;
-  z-index: 2;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-border-dark);
 }
 
-.goal-box-right {
-  position: absolute;
-  top: 35%;
-  right: 0;
-  width: 6%;
-  height: 30%;
-  border: 4px solid #fff;
-  border-right: none;
-  z-index: 2;
+.skills__row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 1.8vw, 1.8rem);
 }
 
-.penalty-arc-right {
-  position: absolute;
-  top: 35%;
-  right: 15%;
-  width: 7%;
-  height: 30%;
-  border: 4px solid #fff;
-  border-right: none;
-  border-radius: 100% 0 0 100% / 50% 0 0 50%;
-  z-index: 1;
+.skills__index {
+  color: var(--color-yellow);
 }
 
-.penalty-dot-right {
-  position: absolute;
-  top: 50%;
-  right: 11%;
-  width: 6px;
-  height: 6px;
-  background: #fff;
-  border-radius: 50%;
-  transform: translate(50%, -50%);
+.skills__category {
+  color: var(--color-muted-dark);
+  font-weight: 400;
 }
 
-.goal-post-right {
-  position: absolute;
-  top: 42%;
-  right: -4%;
-  width: 4%;
-  height: 16%;
-  border: 4px solid #fff;
-  border-left: none;
-  z-index: 1;
+.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.35em;
+  column-gap: 0.28em;
 }
 
-/* Corner arcs */
-.corner-tl { position: absolute; top: 0; left: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 0 100% 0; border-top: none; border-left: none; }
-.corner-tr { position: absolute; top: 0; right: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 0 0 100%; border-top: none; border-right: none; }
-.corner-bl { position: absolute; bottom: 0; left: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 0 100% 0 0; border-bottom: none; border-left: none; }
-.corner-br { position: absolute; bottom: 0; right: 0; width: 3%; aspect-ratio: 1; border: 4px solid #fff; border-radius: 100% 0 0 0; border-bottom: none; border-right: none; }
-
-
-/* The Ball */
-.football-ball {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background-color: #fff;
-  border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset -3px -3px 6px rgba(0,0,0,0.2);
-  cursor: grab;
-  z-index: 20;
+.skills__item {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 400;
+  cursor: default;
 }
 
-.football-ball:active {
-  cursor: grabbing;
-}
-
-/* Drag indicator (slingshot line) */
-.drag-indicator {
-  position: absolute;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.8);
-  transform-origin: left center;
-  z-index: 10;
-  pointer-events: none;
-  border-radius: 2px;
-}
-
-/* Skill Spots */
-.skill-spot {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-  transition: all 0.3s ease;
-}
-
-.skill-spot.revealed {
-  width: auto;
-  height: auto;
-  background: var(--clr-bg-alt);
-  border: 2px solid var(--clr-primary);
-  padding: 6px 12px;
-  border-radius: 20px;
-  color: var(--clr-text);
-  font-weight: 700;
-  font-size: 0.9rem;
-  box-shadow: 0 0 15px var(--clr-primary);
-  z-index: 15;
+.skills__sep {
+  color: rgba(255, 255, 255, 0.2);
+  margin-left: 0.28em;
+  font-weight: 300;
 }
 
 @media (max-width: 768px) {
-  .football-field {
-    aspect-ratio: 4 / 3;
+  .skills__intro {
+    grid-column: 1 / -1;
   }
-  .skill-spot.revealed {
-    font-size: 0.75rem;
-    padding: 4px 8px;
+
+  .skills__aside {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .skills__list {
+    grid-column: 1 / -1;
   }
 }
