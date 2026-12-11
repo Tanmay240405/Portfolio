@@ -47,7 +47,13 @@ export default function App() {
       })
     )
 
+    // Recalculate trigger positions once images/fonts finish loading
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh)
+
     return () => {
+      window.removeEventListener('load', refresh)
       triggers.forEach((t) => t.kill())
       gsap.ticker.remove(raf)
       lenis.destroy()

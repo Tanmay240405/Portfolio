@@ -12,9 +12,9 @@ export default function Contact({ onScrollTop }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.contact__reveal', {
-        y: 42,
-        opacity: 0,
+      gsap.fromTo('.contact__reveal', { y: 42, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.9,
         stagger: 0.1,
         ease: 'power3.out',

@@ -13,9 +13,9 @@ export default function Projects() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.projects__heading', {
-        y: 44,
-        opacity: 0,
+      gsap.fromTo('.projects__heading', { y: 44, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.9,
         ease: 'power3.out',
         scrollTrigger: {
@@ -24,9 +24,9 @@ export default function Projects() {
         },
       })
 
-      gsap.from('.project-row', {
-        y: 34,
-        opacity: 0,
+      gsap.fromTo('.project-row', { y: 34, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.8,
         stagger: 0.08,
         ease: 'power3.out',
@@ -36,8 +36,8 @@ export default function Projects() {
         },
       })
 
-      gsap.from('.project-row__rule', {
-        scaleX: 0,
+      gsap.fromTo('.project-row__rule', { scaleX: 0 }, {
+        scaleX: 1,
         transformOrigin: 'left center',
         duration: 0.85,
         stagger: 0.08,
@@ -108,11 +108,11 @@ export default function Projects() {
           {PROJECTS.map((project) => (
             <article
               key={project.index}
-              className="project-row hover-item"
+              className="project-row"
               onMouseEnter={() => setActiveImage(project.image)}
             >
               <div className="project-row__rule" />
-              <div className="project-row__grid">
+              <div className="project-row__grid hover-item">
                 <div className="project-row__meta">
                   <span className="text-mono project-row__index">
                     {project.index}

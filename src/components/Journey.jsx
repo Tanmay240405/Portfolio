@@ -11,9 +11,9 @@ export default function Journey() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.journey__heading', {
-        y: 42,
-        opacity: 0,
+      gsap.fromTo('.journey__heading', { y: 42, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.9,
         ease: 'power3.out',
         scrollTrigger: {
@@ -22,9 +22,9 @@ export default function Journey() {
         },
       })
 
-      gsap.from('.journey__item', {
-        y: 36,
-        opacity: 0,
+      gsap.fromTo('.journey__item', { y: 36, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.8,
         stagger: 0.1,
         ease: 'power3.out',
@@ -34,8 +34,8 @@ export default function Journey() {
         },
       })
 
-      gsap.from('.journey__rule', {
-        scaleX: 0,
+      gsap.fromTo('.journey__rule', { scaleX: 0 }, {
+        scaleX: 1,
         transformOrigin: 'left center',
         duration: 0.85,
         stagger: 0.1,

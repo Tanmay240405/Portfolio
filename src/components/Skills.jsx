@@ -11,9 +11,9 @@ export default function Skills() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.skills__statement', {
-        y: 44,
-        opacity: 0,
+      gsap.fromTo('.skills__statement', { y: 44, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.95,
         ease: 'power3.out',
         scrollTrigger: {
@@ -22,8 +22,8 @@ export default function Skills() {
         },
       })
 
-      gsap.from('.skills__rule', {
-        scaleX: 0,
+      gsap.fromTo('.skills__rule', { scaleX: 0 }, {
+        scaleX: 1,
         transformOrigin: 'left center',
         duration: 0.9,
         ease: 'power3.out',
@@ -34,9 +34,9 @@ export default function Skills() {
         },
       })
 
-      gsap.from('.skills__row', {
-        y: 32,
-        opacity: 0,
+      gsap.fromTo('.skills__row', { y: 32, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.8,
         stagger: 0.12,
         ease: 'power3.out',
