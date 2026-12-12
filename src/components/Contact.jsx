@@ -97,9 +97,7 @@ export default function Contact({ onScrollTop }) {
       </div>
 
       <div className="layout-grid contact__bar">
-        <div className="contact__copyright text-xs">
-          {PROFILE.brand} © 2026
-        </div>
+
 
         <div className="contact__socials hover-group text-xs-bold">
           <a
