@@ -1,12 +1,4 @@
-import { PROFILE } from '../data/portfolioData'
 import './Navbar.css'
-
-const NAV_LINKS = [
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
-]
 
 export default function Navbar({ isDark, onNavigate }) {
   const handleClick = (e, href) => {
@@ -25,28 +17,12 @@ export default function Navbar({ isDark, onNavigate }) {
         <div className="site-header__brand">
           <a
             href="#hero"
-            className="nav-brand text-medium"
+            className="nav-brand"
             onClick={(e) => handleClick(e, '#hero')}
           >
-            {PROFILE.brand}
+            tanmaysaxena.me
           </a>
         </div>
-
-        <nav className="site-header__nav" aria-label="Primary">
-          <span className="hover-group site-header__links text-small">
-            {NAV_LINKS.map((item, idx) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hover-item site-header__link"
-                onClick={(e) => handleClick(e, item.href)}
-              >
-                {item.label}
-                {idx < NAV_LINKS.length - 1 ? ',' : ''}
-              </a>
-            ))}
-          </span>
-        </nav>
 
         <div className="site-header__cta">
           <a
