@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import cutout1 from '../assets/images/cutout-1.png'
@@ -15,27 +15,45 @@ export default function Hero() {
   const leftRef = useRef(null)
   const rightRef = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Staggered entrance timeline (fromTo avoids StrictMode/HMR opacity traps)
+      // Start with side portraits stacked upright in a straight center line (--fan: 0)
+      gsap.set(heroRef.current, { '--fan': 0 })
+
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
 
+      // 1. Wordmark reveals + all 3 overlapping images rise straight up from below the bottom edge
       tl.fromTo(
         '.hero__wordmark-inner',
         { yPercent: 112 },
-        { yPercent: 0, duration: 1.15, delay: 0.1 }
+        { yPercent: 0, duration: 1.05, delay: 0.08 }
       )
         .fromTo(
           '.hero__cutout-wrap',
-          { y: 65, opacity: 0, scale: 0.94 },
-          { y: 0, opacity: 1, scale: 1, duration: 1.1, stagger: 0.12, clearProps: 'transform' },
-          '-=0.72'
+          { y: '85vh' },
+          {
+            y: 0,
+            duration: 1.05,
+            ease: 'power4.out',
+            clearProps: 'transform',
+          },
+          '-=0.85'
+        )
+        // 2. Side images fan outward and bend toward the corners
+        .to(
+          heroRef.current,
+          {
+            '--fan': 1,
+            duration: 0.95,
+            ease: 'expo.out',
+          },
+          '-=0.15'
         )
         .fromTo(
           '.hero__footer-item',
           { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 },
-          '-=0.65'
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' },
+          '-=0.7'
         )
 
       // Scroll-linked depth parallax on dedicated .hero__scroll-layer (never conflicts with entrance)
@@ -148,17 +166,19 @@ export default function Hero() {
       {/* 3 BG-removed transparent cutouts anchored at bottom & overlapping closely */}
       <div className="hero__stage">
         <div className="hero__slot hero__slot--left">
-          <div className="hero__scroll-layer hero__scroll-layer--left">
-            <div className="hero__cutout-wrap hero__cutout-wrap--left">
-              <div ref={leftRef} className="hero__cutout-parallax">
-                <img
-                  src={cutout1}
-                  alt="Tanmay Saxena portrait left"
-                  width={727}
-                  height={1400}
-                  className="hero__cutout hero__cutout--side"
-                  draggable={false}
-                />
+          <div className="hero__fan hero__fan--left">
+            <div className="hero__scroll-layer hero__scroll-layer--left">
+              <div className="hero__cutout-wrap hero__cutout-wrap--left">
+                <div ref={leftRef} className="hero__cutout-parallax">
+                  <img
+                    src={cutout1}
+                    alt="Tanmay Saxena portrait left"
+                    width={727}
+                    height={1400}
+                    className="hero__cutout hero__cutout--side"
+                    draggable={false}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -183,17 +203,19 @@ export default function Hero() {
         </div>
 
         <div className="hero__slot hero__slot--right">
-          <div className="hero__scroll-layer hero__scroll-layer--right">
-            <div className="hero__cutout-wrap hero__cutout-wrap--right">
-              <div ref={rightRef} className="hero__cutout-parallax">
-                <img
-                  src={cutout3}
-                  alt="Tanmay Saxena portrait right"
-                  width={746}
-                  height={1400}
-                  className="hero__cutout hero__cutout--side"
-                  draggable={false}
-                />
+          <div className="hero__fan hero__fan--right">
+            <div className="hero__scroll-layer hero__scroll-layer--right">
+              <div className="hero__cutout-wrap hero__cutout-wrap--right">
+                <div ref={rightRef} className="hero__cutout-parallax">
+                  <img
+                    src={cutout3}
+                    alt="Tanmay Saxena portrait right"
+                    width={746}
+                    height={1400}
+                    className="hero__cutout hero__cutout--side"
+                    draggable={false}
+                  />
+                </div>
               </div>
             </div>
           </div>

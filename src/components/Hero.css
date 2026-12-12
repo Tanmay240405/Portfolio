@@ -1,4 +1,7 @@
 .hero {
+  --fan: 1;
+  --fan-x: 20vh;
+  --fan-deg: 8deg;
   position: relative;
   width: 100%;
   height: 100svh;
@@ -55,31 +58,36 @@
   align-items: flex-end;
 }
 
-/* Straight-looking center portrait: dead-center, head & shoulders overlap wordmark */
+/* All 3 slots anchor at exact center (left: 50%) so --fan: 0 stacks them in a straight line */
 .hero__slot--center {
   left: 50%;
   bottom: -24vh;
   z-index: 3;
 }
 
-/* Left-looking portrait: overlapping behind center, tilted toward left corner */
-.hero__slot--left {
-  left: calc(50% - 20vh);
-  bottom: -9vh;
-  transform: rotate(-8deg);
-  transform-origin: bottom center;
-  z-index: 2;
-}
-
-/* Right-looking portrait: overlapping behind center, tilted toward right corner */
+.hero__slot--left,
 .hero__slot--right {
-  left: calc(50% + 20vh);
+  left: 50%;
   bottom: -9vh;
-  transform: rotate(8deg);
-  transform-origin: bottom center;
   z-index: 2;
 }
 
+/* Driven from 0 -> 1 by GSAP after rising from the bottom */
+.hero__fan--left {
+  transform-origin: bottom center;
+  transform: translateX(calc(-1 * var(--fan-x) * var(--fan)))
+    rotate(calc(-1 * var(--fan-deg) * var(--fan)));
+  will-change: transform;
+}
+
+.hero__fan--right {
+  transform-origin: bottom center;
+  transform: translateX(calc(var(--fan-x) * var(--fan)))
+    rotate(calc(var(--fan-deg) * var(--fan)));
+  will-change: transform;
+}
+
+.hero__fan,
 .hero__scroll-layer,
 .hero__cutout-wrap,
 .hero__cutout-parallax {
@@ -131,6 +139,10 @@
 }
 
 @media (max-width: 768px) {
+  .hero {
+    --fan-x: 14vh;
+  }
+
   .hero__wordmark {
     top: 20%;
     font-size: 26vw;
@@ -148,15 +160,8 @@
     height: clamp(260px, 52vh, 430px);
   }
 
-  .hero__slot--left {
-    left: calc(50% - 14vh);
-    transform: rotate(-8deg);
-    bottom: -7vh;
-  }
-
+  .hero__slot--left,
   .hero__slot--right {
-    left: calc(50% + 14vh);
-    transform: rotate(8deg);
     bottom: -7vh;
   }
 
