@@ -16,7 +16,6 @@ export default function Preloader({ onComplete }) {
   }, [onComplete])
 
   const [typed, setTyped] = useState('')
-  const [showCursor, setShowCursor] = useState(false)
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -45,7 +44,6 @@ export default function Preloader({ onComplete }) {
       )
         // 2. Box expands live with each typed character of tanmaysaxena.me
         .set(typeWrap, { display: 'flex' })
-        .call(() => setShowCursor(true))
         .to(
           counter,
           {
@@ -69,7 +67,6 @@ export default function Preloader({ onComplete }) {
             setTyped(DOMAIN.slice(0, Math.round(counter.chars)))
           },
         })
-        .call(() => setShowCursor(false))
         .set(typeWrap, { display: 'none' })
         // 4. Lock current pixel width, fade mark, and smoothly expand pill to full viewport
         .call(() => {
@@ -113,7 +110,6 @@ export default function Preloader({ onComplete }) {
 
           <div ref={typeWrapRef} className="preloader__type">
             {typed && <span className="preloader__text">{typed}</span>}
-            {showCursor && <span className="preloader__cursor" />}
           </div>
         </div>
       </div>

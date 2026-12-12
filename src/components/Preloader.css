@@ -64,20 +64,3 @@
   line-height: 1;
   color: var(--color-secondary);
 }
-
-.preloader__cursor {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 1.5px;
-  background-color: var(--color-yellow);
-  margin-top: 0.42em;
-  flex-shrink: 0;
-  animation: preloader-blink 0.65s steps(1) infinite;
-}
-
-@keyframes preloader-blink {
-  50% {
-    opacity: 0;
-  }
-}
