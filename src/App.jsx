@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Skills from './components/Skills'
@@ -14,6 +15,11 @@ gsap.registerPlugin(ScrollTrigger)
 export default function App() {
   const lenisRef = useRef(null)
   const [navDark, setNavDark] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true)
+  }, [])
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -23,6 +29,7 @@ export default function App() {
     })
 
     lenisRef.current = lenis
+    lenis.stop()
 
     // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
@@ -61,6 +68,18 @@ export default function App() {
     }
   }, [])
 
+  // Unlock smooth scrolling once intro preloader finishes
+  useEffect(() => {
+    if (!introDone) {
+      document.body.style.overflow = 'hidden'
+      lenisRef.current?.stop()
+      return
+    }
+    document.body.style.overflow = ''
+    lenisRef.current?.start()
+    ScrollTrigger.refresh()
+  }, [introDone])
+
   const scrollToTarget = (target) => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, { duration: 1.25 })
@@ -73,9 +92,10 @@ export default function App() {
 
   return (
     <div className="site-root">
+      {!introDone && <Preloader onComplete={handleIntroComplete} />}
       <Navbar isDark={navDark} onNavigate={scrollToTarget} />
       <main>
-        <Hero />
+        <Hero introDone={introDone} />
         <Skills />
         <Projects />
         <Journey />

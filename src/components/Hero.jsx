@@ -9,7 +9,7 @@ import './Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function Hero() {
+export default function Hero({ introDone = true }) {
   const heroRef = useRef(null)
   const centerRef = useRef(null)
   const leftRef = useRef(null)
@@ -17,20 +17,24 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Start with side portraits stacked upright in a straight center line (--fan: 0)
+      // Hold initial pre-entrance state until the preloader expands into the page
       gsap.set(heroRef.current, { '--fan': 0 })
+      gsap.set('.hero__wordmark-inner', { yPercent: 112 })
+      gsap.set('.hero__cutout-wrap', { y: '85vh' })
+      gsap.set('.hero__footer-item', { y: 22, opacity: 0 })
+
+      if (!introDone) return
 
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
 
       // 1. Wordmark reveals + all 3 overlapping images rise straight up from below the bottom edge
-      tl.fromTo(
-        '.hero__wordmark-inner',
-        { yPercent: 112 },
-        { yPercent: 0, duration: 1.05, delay: 0.08 }
-      )
-        .fromTo(
+      tl.to('.hero__wordmark-inner', {
+        yPercent: 0,
+        duration: 1.05,
+        delay: 0.05,
+      })
+        .to(
           '.hero__cutout-wrap',
-          { y: '85vh' },
           {
             y: 0,
             duration: 1.05,
@@ -49,9 +53,8 @@ export default function Hero() {
           },
           '-=0.15'
         )
-        .fromTo(
+        .to(
           '.hero__footer-item',
-          { y: 22, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' },
           '-=0.7'
         )
@@ -105,7 +108,7 @@ export default function Hero() {
     }, heroRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [introDone])
 
   // Smooth GSAP mouse parallax for the 3 transparent cutouts
   useEffect(() => {
@@ -230,10 +233,8 @@ export default function Hero() {
 
         <div className="hero__meta text-xs-bold hero__footer-item">
           <span>Based in {PROFILE.location}</span>
-          <span className="hero__meta-sep" aria-hidden="true">
-            |
-          </span>
-          <span>Scroll to explore ↓</span>
+
+
         </div>
       </div>
     </section>
